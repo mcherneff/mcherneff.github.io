@@ -293,6 +293,20 @@ footer { text-align: center; padding: 8px 18px 36px; color: var(--muted); font-s
 .wlist li b { display: block; font-size: .85rem; color: var(--muted); }
 .lesson .body { margin: 0; font-weight: 700; }
 
+.connect .intro { margin: 0 0 10px; font-size: 1.04rem; }
+.cgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 0; }
+.ctile { min-height: 66px; padding: 4px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 800; font-size: clamp(.54rem, 2.45vw, .8rem); line-height: 1.1; text-align: center; overflow-wrap: break-word; hyphens: none; }
+.ctile.sel { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.cbar { border-radius: 10px; padding: 10px 8px; margin-bottom: 8px; text-align: center; font-weight: 800; }
+.cbar small { display: block; margin-top: 2px; font-weight: 700; font-size: .85rem; }
+.cbar.g0, .ctile.g0 { background: var(--t-gold); color: var(--on-gold); }
+.cbar.g1 { background: var(--t-pine); color: #fff; }
+.cbar.g2 { background: var(--t-cran); color: #fff; }
+.cbar.g3 { background: #3D7EA6; color: #fff; }
+.cmist { margin: 4px 0 0; text-align: center; font-weight: 800; color: var(--muted); }
+.fall { position: fixed; top: -40px; z-index: 60; pointer-events: none; animation: fallDown linear forwards; }
+@keyframes fallDown { to { transform: translateY(112vh) rotate(260deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -333,6 +347,7 @@ footer { text-align: center; padding: 8px 18px 36px; color: var(--muted); font-s
   var MP = ["/merrychristmasjosh/img/memory1.jpg", "/merrychristmasjosh/img/memory2.jpg", "/merrychristmasjosh/img/memory3.jpg", "/merrychristmasjosh/img/memory4.jpg", "/merrychristmasjosh/img/memory5.jpg", "/merrychristmasjosh/img/memory6.jpg"];
   var PUZZLES = {"immortal": {"fen": "r1b1k1nr/p2p1ppp/n2B4/1p1NPN1P/6P1/3P1Q2/P1P1K3/q5b1 w kq - 2 21", "nodes": {"r1bk3r/p2p1pNp/n2B1n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 w - - 0 23": {"d6e7": {"san": "Be7#", "after": "r1bk3r/p2pBpNp/n4n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 b - - 1 23", "mate": true}}, "r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 w - - 1 22": {"f3f6": {"san": "Qf6+", "after": "r1bk2nr/p2p1pNp/n2B1Q2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 b - - 2 22", "mate": false, "reply": {"uci": "g8f6", "san": "Nxf6", "after": "r1bk3r/p2p1pNp/n2B1n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 w - - 0 23"}}}, "r1b1k1nr/p2p1ppp/n2B4/1p1NPN1P/6P1/3P1Q2/P1P1K3/q5b1 w kq - 2 21": {"f5g7": {"san": "Nxg7+", "after": "r1b1k1nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 b kq - 0 21", "mate": false, "reply": {"uci": "e8d8", "san": "Kd8", "after": "r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 w - - 1 22"}}}}, "line": ["Nxg7+", "Kd8", "Qf6+", "Nxf6", "Be7#"], "finalFen": "r1bk3r/p2pBpNp/n4n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 b - - 1 23", "mateIn": 3, "solution": "21. Nxg7+ Kd8 22. Qf6+ Nxf6 23. Be7#", "hints": ["Sometimes the strongest move is the one that looks reckless. Start with a check.", "Your knight starts the party, your queen sacrifices herself, and a bishop delivers the final blow."], "winText1": "That was the finale of the Immortal Game (Anderssen vs. Kieseritzky, 1851). White gave up a bishop, both rooks, and the queen, and still won with checkmate.", "winText2": "Okay, so you really are VERY good at chess. Proof accepted. 🎄"}};
   PUZZLES.lasker = {"fen": "rn3r2/pbppq1p1/1p2pN1k/4N3/3P4/3B4/PPP2PPP/R3K2R w KQ - 1 13", "nodes": {"rn3r2/p1ppq1p1/1p2pN2/8/3P1PN1/6Pk/PPP3bP/R3KB1R w KQ - 3 17": {"g4f2": {"san": "Nf2#", "after": "rn3r2/p1ppq1p1/1p2pN2/8/3P1P2/6Pk/PPP2NbP/R3KB1R b KQ - 4 17", "mate": true}}, "rn3r2/pbppq1p1/1p2pN2/8/3P1PN1/3B2Pk/PPP4P/R3K2R w KQ - 1 16": {"d3f1": {"san": "Bf1+", "after": "rn3r2/pbppq1p1/1p2pN2/8/3P1PN1/6Pk/PPP4P/R3KB1R b KQ - 2 16", "mate": false, "reply": {"uci": "b7g2", "san": "Bg2", "after": "rn3r2/p1ppq1p1/1p2pN2/8/3P1PN1/6Pk/PPP3bP/R3KB1R w KQ - 3 17"}}}, "rn3r2/pbppq1p1/1p2pN2/8/3P1PNk/3B4/PPP3PP/R3K2R w KQ - 1 15": {"g2g3": {"san": "g3+", "after": "rn3r2/pbppq1p1/1p2pN2/8/3P1PNk/3B2P1/PPP4P/R3K2R b KQ - 0 15", "mate": false, "reply": {"uci": "h4h3", "san": "Kh3", "after": "rn3r2/pbppq1p1/1p2pN2/8/3P1PN1/3B2Pk/PPP4P/R3K2R w KQ - 1 16"}}}, "rn3r2/pbppq1p1/1p2pN2/6k1/3P2N1/3B4/PPP2PPP/R3K2R w KQ - 3 14": {"f2f4": {"san": "f4+", "after": "rn3r2/pbppq1p1/1p2pN2/6k1/3P1PN1/3B4/PPP3PP/R3K2R b KQ - 0 14", "mate": false, "reply": {"uci": "g5h4", "san": "Kh4", "after": "rn3r2/pbppq1p1/1p2pN2/8/3P1PNk/3B4/PPP3PP/R3K2R w KQ - 1 15"}}}, "rn3r2/pbppq1p1/1p2pN1k/4N3/3P4/3B4/PPP2PPP/R3K2R w KQ - 1 13": {"e5g4": {"san": "Neg4+", "after": "rn3r2/pbppq1p1/1p2pN1k/8/3P2N1/3B4/PPP2PPP/R3K2R b KQ - 2 13", "mate": false, "reply": {"uci": "h6g5", "san": "Kg5", "after": "rn3r2/pbppq1p1/1p2pN2/6k1/3P2N1/3B4/PPP2PPP/R3K2R w KQ - 3 14"}}}}, "line": ["Neg4+", "Kg5", "f4+", "Kh4", "g3+", "Kh3", "Bf1+", "Bg2", "Nf2#"], "finalFen": "rn3r2/p1ppq1p1/1p2pN2/8/3P1P2/6Pk/PPP2NbP/R3KB1R b KQ - 4 17", "mateIn": 5, "solution": "13. Neg4+ Kg5 14. f4+ Kh4 15. g3+ Kh3 16. Bf1+ Bg2 17. Nf2#", "hints": ["Every White move here is a check. Start by checking the king with a knight.", "After the king runs to g5, remember that pawns can give check too. Use them to herd the king toward the h-file.", "The king ends up on h3. A bishop check forces Black to block, and a knight check finishes the job."], "wrongMsg": "Not the move, or not fast enough. You have five moves, and every one is a check.", "winText1": "That’s the finale of Lasker vs. Thomas (London, 1912), played after Lasker gave up his queen on move 11. Every move was a check, and the king had nowhere to hide.", "winText2": "Okay, that’s two of these in a row. I’m officially impressed. 🎄"};
+  PUZZLES.reti = {"fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9", "nodes": {"rnb2b1r/ppk2ppp/2p5/4q1B1/4n3/8/PPP2PPP/2KR1BNR w - - 2 11": {"g5d8": {"san": "Bd8#", "after": "rnbB1b1r/ppk2ppp/2p5/4q3/4n3/8/PPP2PPP/2KR1BNR b - - 3 11", "mate": true}}, "rnbk1b1r/pp3ppp/2p5/4q3/4n3/8/PPPB1PPP/2KR1BNR w - - 0 10": {"d2g5": {"san": "Bg5+", "after": "rnbk1b1r/pp3ppp/2p5/4q1B1/4n3/8/PPP2PPP/2KR1BNR b - - 1 10", "mate": false, "reply": {"uci": "d8c7", "san": "Kc7", "after": "rnb2b1r/ppk2ppp/2p5/4q1B1/4n3/8/PPP2PPP/2KR1BNR w - - 2 11"}}}, "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9": {"d3d8": {"san": "Qd8+", "after": "rnbQkb1r/pp3ppp/2p5/4q3/4n3/8/PPPB1PPP/2KR1BNR b kq - 1 9", "mate": false, "reply": {"uci": "e8d8", "san": "Kxd8", "after": "rnbk1b1r/pp3ppp/2p5/4q3/4n3/8/PPPB1PPP/2KR1BNR w - - 0 10"}}}}, "line": ["Qd8+", "Kxd8", "Bg5+", "Kc7", "Bd8#"], "finalFen": "rnbB1b1r/ppk2ppp/2p5/4q3/4n3/8/PPP2PPP/2KR1BNR b - - 3 11", "mateIn": 3, "solution": "9. Qd8+ Kxd8 10. Bg5+ Kc7 11. Bd8# (or 10…Ke8 11. Rd8#)", "hints": ["The first move is a queen sacrifice, and it’s a check.", "After the king takes, one bishop move gives a double check: the bishop and your rook on the d-file both attack the king. The king has to move.", "The mating square is the same square your queen sacrificed on."], "winText1": "That’s the finale of Réti vs. Tartakower (Vienna, 1910): a queen sacrifice, a double check, and a bishop delivering mate. The final pattern is even called Réti’s mate.", "winText2": "Boss level cleared. You’re officially a chess menace. 🎄"};
 
   /* ---------- storage (guarded: it can be empty or unavailable) ---------- */
   var mem = {};
@@ -599,6 +614,52 @@ footer { text-align: center; padding: 8px 18px 36px; color: var(--muted); font-s
     after: "I’ll start the pancakes. Then we’ll plan the next time I see you. ❤️"
   };
 
+  DAYS[21] = {
+    type: "note", icon: "🥺", title: "Miss You Already",
+    greeting: "I miss you already 🥺",
+    stanzas: [
+      ["We’re apart again, and I miss you already. Here’s my very official list of what I miss:"],
+      ["🤗 Your hugs. (The coupon said one minute minimum. I’m greedy.)"],
+      ["😂 Your laugh, and being the reason for it."],
+      ["🛋️ Being next to you, whether we’re doing something or absolutely nothing."],
+      ["📱 Having you right here instead of on a screen."],
+      ["The good news: the countdown to the next time I see you has already started. Until then, consider this a very long hug sent through your screen. 🫂"]
+    ],
+    sign: "Love, Macy ❤️",
+    ps: "P.S. Three doors to go, and one of them is a hard one. 😉"
+  };
+  DAYS[22] = {
+    type: "connect", icon: "🧩", title: "Find the Connections",
+    intro: "Sixteen words, four hidden groups of four. Tap four words that belong together, then tap Submit. You get four mistakes.",
+    groups: [
+      { name: "Josh’s hobbies", words: ["SURF", "CHESS", "GOLF", "GUITAR"] },
+      { name: "Worn in our photos", words: ["WETSUIT", "SUNGLASSES", "BEADS", "CAP"] },
+      { name: "The Christmas tree trip", words: ["SAP", "FRITTER", "PEANUT BUTTER", "TREE"] },
+      { name: "Places we’ve been together", words: ["LA JOLLA", "DEL MAR", "TRUCKEE", "CENTRAL PARK"] }
+    ],
+    winText: "You found all four groups: your hobbies, our photo outfits, the tree-trip chaos, and the places we’ve been. Nicely done!",
+    loseText: "Out of mistakes. Here are the groups. Want to try again?"
+  };
+  DAYS[23] = {
+    type: "chess", icon: "👑", title: "Boss Level", puzzle: "reti",
+    intro: "Boss level. A famous one: White to move, mate in 3. Tap a piece, then tap where it goes."
+  };
+  DAYS[24] = {
+    type: "note", icon: "🎅", title: "Christmas Eve", finale: true,
+    greeting: "’Twas the night before Christmas… 🎄",
+    stanzas: [
+      ["’Twas the night before Christmas, and all through the house, not a creature was stirring, not even Macy, excited for Josh to open the last advent calendar. Just kidding, I’m definitely squirming. I’m so excited that you made it to the end."],
+      ["I’m so sorry this took me so long to do, and I hope it didn’t ruin the fun. I just wanted to do something fun and holiday for my sweet man."],
+      ["And today, on the night before Christmas, I just need to tell you that you are everything to me. This Christmas, I’m feeling so lucky just to have you with me day in and day out. You are my support system, my rock. You have helped me through my sad times and when my head doesn’t feel screwed on so tight. And you are the source of so much of my joy."],
+      ["Thank you for playing along with my jokes and feeding into my silly shenanigans. You balance me so perfectly."],
+      ["I love your spontaneity. I love your genuine heart. I love how you always put others first and are quick to forgive. I love that you are a thoughtful friend and care deeply about others. I love your beautiful, smart, incredible brain and how you will always be able to solve any problem that comes your way. I love that you’re good with kids, and I know that your patience will make you a wonderful dad."],
+      ["This is a lot to say on Christmas Eve, but it’s important to me that you know that I see you, and I appreciate all of you for who you are. As long as I have you to turn the bad times good, and the good times great, I know that I don’t need to worry."],
+      ["I have everything I could ever want for Christmas because of you! Maybe Mariah Carey had a little more genius behind that song than just wanting to make a bag…"],
+      ["Merry Christmas, my love. I love you so much!"]
+    ],
+    sign: "Love, Macy ❤️"
+  };
+
   /* ---------- date logic ---------- */
   function isPreview() { return window.location.hash === "#macypreview"; }
   function unlockTime(n) { return new Date(YEAR, MONTH, n, 0, 0, 0, 0); }
@@ -693,6 +754,12 @@ footer { text-align: center; padding: 8px 18px 36px; color: var(--muted); font-s
     if (diff > 1) ht = diff + " days until I see you 💘";
     else if (diff === 1) ht = "1 day until I see you! 💘";
     else if (diff <= 0 && diff >= -3) ht = "I’m here! Enjoy every minute. 💘";
+    else if (diff < -3) {
+      var xd = Math.round((new Date(YEAR, MONTH, 25) - todayD) / 86400000);
+      if (xd > 1) ht = xd + " days until Christmas 🎄";
+      else if (xd === 1) ht = "Christmas is tomorrow! 🎄";
+      else if (xd === 0) ht = "Merry Christmas! 🎅";
+    }
     hero.textContent = ht;
     hero.hidden = !ht;
   }
@@ -714,7 +781,24 @@ footer { text-align: center; padding: 8px 18px 36px; color: var(--muted); font-s
     if (n === 17) return "I’m here! Day 1 of 4 together 💘";
     if (n === 18 || n === 19) return "Day " + (n - 16) + " of 4 together 💘";
     if (n === 20) return "Our last day together. Make it count. 💘";
+    if (n >= 21 && n <= 23) return (25 - n) + " days until Christmas 🎄";
+    if (n === 24) return "It’s Christmas Eve! 🎄";
     return "";
+  }
+  function burst() {
+    try { if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) { return; }
+    var icons = ["❄️", "🎄", "⭐", "🎁", "❤️"];
+    for (var k = 0; k < 18; k++) {
+      var s = document.createElement("span");
+      s.className = "fall";
+      s.textContent = icons[k % icons.length];
+      s.style.left = (Math.random() * 94) + "vw";
+      s.style.animationDelay = (Math.random() * 0.8) + "s";
+      s.style.animationDuration = (2.4 + Math.random() * 1.2) + "s";
+      s.style.fontSize = (18 + Math.random() * 16) + "px";
+      document.body.appendChild(s);
+      setTimeout((function (el) { return function () { if (el.parentNode) el.parentNode.removeChild(el); }; })(s), 4600);
+    }
   }
   function openSheet(n, btn) {
     lastFocus = btn;
@@ -723,6 +807,7 @@ footer { text-align: center; padding: 8px 18px 36px; color: var(--muted); font-s
     sheetBody.innerHTML = "";
     if (d && RENDER[d.type]) RENDER[d.type](d, sheetBody, n);
     else RENDER.wrapping(d, sheetBody, n);
+    if (d && d.finale) burst();
     var cdt = countText(n);
     if (cdt) {
       var cw = document.createElement("div");
@@ -1444,6 +1529,135 @@ footer { text-align: center; padding: 8px 18px 36px; color: var(--muted); font-s
     body.querySelector("#wb").textContent = d.why;
     body.querySelector("#rh").textContent = d.rulesHead;
     body.querySelector("#rb").textContent = d.rules;
+  };
+
+  /* ----- connections ----- */
+  RENDER.connect = function (d, body, n) {
+    var key = "connect" + n;
+    var groups = d.groups;
+    var tiles, selected, solved, mistakes, over;
+    body.innerHTML = '<div class="connect"><p class="intro"></p><div id="csolved"></div><div class="cgrid" id="cgrid"></div><p class="mmsg" id="cmsg" aria-live="polite"></p><p class="cmist" id="cmist"></p><div class="tools"><button type="button" class="btn" id="csubmit">Submit</button><button type="button" class="btn alt" id="cshuffle">Shuffle</button><button type="button" class="btn alt" id="cclear">Deselect all</button><button type="button" class="btn alt" id="creset" hidden>Play again</button></div><div class="win" id="cwin"><h3></h3><p></p></div></div>';
+    body.querySelector(".intro").textContent = d.intro;
+    var solvedEl = body.querySelector("#csolved");
+    var gridEl = body.querySelector("#cgrid");
+    var msgEl = body.querySelector("#cmsg");
+    var mistEl = body.querySelector("#cmist");
+    var winEl = body.querySelector("#cwin");
+    var submitBtn = body.querySelector("#csubmit");
+    var shuffleBtn = body.querySelector("#cshuffle");
+    var clearBtn = body.querySelector("#cclear");
+    var resetBtn = body.querySelector("#creset");
+
+    function shuffle(a) {
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+    function say(t, bad) { msgEl.textContent = t || ""; msgEl.className = "mmsg" + (bad ? " bad" : ""); }
+
+    function draw() {
+      solvedEl.innerHTML = "";
+      solved.forEach(function (gi) {
+        var bar = document.createElement("div");
+        bar.className = "cbar g" + gi;
+        bar.textContent = groups[gi].name;
+        var sm = document.createElement("small");
+        sm.textContent = groups[gi].words.join(", ");
+        bar.appendChild(sm);
+        solvedEl.appendChild(bar);
+      });
+      gridEl.innerHTML = "";
+      tiles.forEach(function (t) {
+        if (solved.indexOf(t.g) !== -1) return;
+        var b = document.createElement("button");
+        b.type = "button";
+        var on = selected.indexOf(t.w) !== -1;
+        b.className = "ctile" + (on ? " sel" : "");
+        b.textContent = t.w;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.disabled = over;
+        b.addEventListener("click", function () { pick(t.w); });
+        gridEl.appendChild(b);
+      });
+      var dots = "";
+      for (var k = 0; k < 4; k++) dots += k < mistakes ? "● " : "○ ";
+      mistEl.textContent = over ? "" : "Mistakes left: " + dots;
+      submitBtn.disabled = over || selected.length !== 4;
+      shuffleBtn.hidden = over; clearBtn.hidden = over; submitBtn.hidden = over;
+      resetBtn.hidden = !over;
+    }
+
+    function pick(w) {
+      if (over) return;
+      var i = selected.indexOf(w);
+      if (i !== -1) selected.splice(i, 1);
+      else if (selected.length < 4) selected.push(w);
+      say("");
+      draw();
+    }
+
+    function finish(won) {
+      over = true;
+      winEl.querySelector("h3").textContent = won ? "You found them all! 🎉" : "So close!";
+      winEl.querySelector("p").textContent = won ? d.winText : d.loseText;
+      winEl.classList.add("show");
+      if (won) store.set(key, { done: true });
+      draw();
+    }
+
+    function submit() {
+      if (over || selected.length !== 4) return;
+      var counts = {};
+      selected.forEach(function (w) {
+        var g = tiles.filter(function (t) { return t.w === w; })[0].g;
+        counts[g] = (counts[g] || 0) + 1;
+      });
+      var best = 0, bg = -1;
+      Object.keys(counts).forEach(function (g) { if (counts[g] > best) { best = counts[g]; bg = parseInt(g, 10); } });
+      if (best === 4) {
+        solved.push(bg);
+        selected = [];
+        say("Yes! " + groups[bg].name + ".");
+        if (solved.length === groups.length) finish(true); else draw();
+        return;
+      }
+      mistakes--;
+      say(best === 3 ? "One away!" : "Not a group. Try again.", true);
+      if (mistakes <= 0) {
+        groups.forEach(function (g, gi) { if (solved.indexOf(gi) === -1) solved.push(gi); });
+        selected = [];
+        say("");
+        finish(false);
+      } else draw();
+    }
+
+    function start() {
+      tiles = [];
+      groups.forEach(function (g, gi) { g.words.forEach(function (w) { tiles.push({ w: w, g: gi }); }); });
+      shuffle(tiles);
+      selected = []; solved = []; mistakes = 4; over = false;
+      winEl.classList.remove("show");
+      say("");
+      draw();
+    }
+
+    submitBtn.addEventListener("click", submit);
+    shuffleBtn.addEventListener("click", function () { shuffle(tiles); draw(); });
+    clearBtn.addEventListener("click", function () { selected = []; say(""); draw(); });
+    resetBtn.addEventListener("click", start);
+
+    var saved = store.get(key, null);
+    if (saved && saved.done) {
+      tiles = []; selected = []; mistakes = 4;
+      solved = groups.map(function (g, gi) { return gi; });
+      over = true;
+      winEl.querySelector("h3").textContent = "You found them all! 🎉";
+      winEl.querySelector("p").textContent = d.winText;
+      winEl.classList.add("show");
+      draw();
+    } else start();
   };
 
   /* ---------- boot ---------- */

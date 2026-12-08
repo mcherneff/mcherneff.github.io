@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Josh’s 24 Days of Christmas</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #E9F1F2;
+  --bg2: #D9E8EA;
+  --surface: #FFFFFF;
+  --sheet: #FFFFFF;
+  --paper: #FFFCF4;
+  --ink: #14302A;
+  --muted: #4D6861;
+  --line: rgba(20, 48, 42, .18);
+  --locked: #D3E0E2;
+  --locked-ink: #5F7872;
+  --opened: #FBEFCB;
+  --t-cran: #B8283C;
+  --t-pine: #1F6B52;
+  --t-gold: #E9B23A;
+  --on-gold: #3A2A00;
+  --bulb-a: #E5384F;
+  --bulb-b: #F5B72D;
+  --bulb-c: #2FBF84;
+  --bulb-d: #4DA8F0;
+  --sq-light: #E7EEE4;
+  --sq-dark: #2F7059;
+  --sq-sel: #F5B72D;
+  --sq-last: rgba(245, 183, 45, .55);
+  --focus: #B8283C;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1D19;
+    --bg2: #12312A;
+    --surface: #153630;
+    --sheet: #12302A;
+    --paper: #1A3D35;
+    --ink: #F4EFE4;
+    --muted: #A9C3BB;
+    --line: rgba(255, 255, 255, .18);
+    --locked: #14302A;
+    --locked-ink: #7C9B92;
+    --opened: #23473E;
+    --t-pine: #2A8366;
+    --t-cran: #C9304A;
+    --focus: #F5B72D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1D19;
+  --bg2: #12312A;
+  --surface: #153630;
+  --sheet: #12302A;
+  --paper: #1A3D35;
+  --ink: #F4EFE4;
+  --muted: #A9C3BB;
+  --line: rgba(255, 255, 255, .18);
+  --locked: #14302A;
+  --locked-ink: #7C9B92;
+  --opened: #23473E;
+  --t-pine: #2A8366;
+  --t-cran: #C9304A;
+  --focus: #F5B72D;
+  color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+html.lock { overflow: hidden; }
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg2) 0, var(--bg) 340px) var(--bg);
+  color: var(--ink);
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.display { font-family: "Mountains of Christmas", "Chalkboard SE", "Comic Sans MS", cursive; }
+
+/* string lights */
+.lights { position: relative; display: flex; justify-content: space-between; padding: 0 14px; height: 54px; max-width: 920px; margin: 0 auto; }
+.lights::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 3px; border-radius: 3px; background: var(--line); }
+.lights i { position: relative; display: block; width: 13px; height: 19px; margin-top: 10px; border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%; background: var(--c); box-shadow: 0 0 12px 2px var(--c); animation: twinkle 3.4s ease-in-out infinite; }
+.lights i::before { content: ""; position: absolute; left: 3px; top: -5px; width: 7px; height: 6px; border-radius: 2px; background: var(--muted); }
+.lights i:nth-child(4n+1) { --c: var(--bulb-a); margin-top: 12px; }
+.lights i:nth-child(4n+2) { --c: var(--bulb-b); margin-top: 17px; animation-delay: -.9s; }
+.lights i:nth-child(4n+3) { --c: var(--bulb-c); margin-top: 12px; animation-delay: -1.8s; }
+.lights i:nth-child(4n) { --c: var(--bulb-d); margin-top: 17px; animation-delay: -2.6s; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+
+header.hero { text-align: center; padding: 10px 18px 6px; max-width: 760px; margin: 0 auto; }
+.hero h1 { margin: 6px 0 0; font-size: clamp(2.5rem, 11vw, 4.6rem); line-height: 1.02; font-weight: 700; color: var(--ink); letter-spacing: .01em; }
+.hero .from { margin: 4px 0 0; font-size: 1.35rem; color: var(--t-cran); font-weight: 700; }
+:root[data-theme="dark"] .hero .from { color: #FF8A9B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero .from { color: #FF8A9B; } }
+.status { margin: 14px auto 0; font-weight: 700; color: var(--muted); max-width: 30ch; }
+.preview-note { margin: 12px auto 0; display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--t-gold); color: var(--on-gold); font-weight: 800; font-size: .85rem; }
+
+main { max-width: 920px; margin: 0 auto; padding: 18px 14px 40px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (min-width: 720px) { .grid { grid-template-columns: repeat(6, 1fr); gap: 14px; } }
+
+.door { position: relative; border: 0; padding: 0; aspect-ratio: 1 / 1.08; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; background: var(--tile); box-shadow: 0 2px 0 rgba(0,0,0,.18), 0 8px 16px -10px rgba(0,0,0,.45); transition: transform .15s ease; -webkit-tap-highlight-color: transparent; }
+.door.c0 { --tile: var(--t-cran); }
+.door.c1 { --tile: var(--t-pine); }
+.door.c2 { --tile: var(--t-gold); color: var(--on-gold); }
+.door::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26%; background: rgba(255,255,255,.14); border-bottom: 2px solid rgba(0,0,0,.12); }
+.door::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 15%; transform: translateX(-50%); background: rgba(255,255,255,.3); }
+.door.c2::after { background: rgba(255,255,255,.45); }
+.door .num { position: relative; z-index: 1; display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: var(--tile); border: 3px solid rgba(255,255,255,.7); font-family: "Mountains of Christmas", "Chalkboard SE", cursive; font-weight: 700; font-size: clamp(1.25rem, 5.4vw, 1.9rem); line-height: 1; }
+.door.c2 .num { border-color: rgba(58,42,0,.35); }
+.door .tag { position: absolute; z-index: 1; bottom: 6px; left: 0; right: 0; text-align: center; font-size: .72rem; font-weight: 800; letter-spacing: .01em; }
+.door:active { transform: scale(.96); }
+.door.ready { animation: glow 2.2s ease-in-out infinite; }
+@keyframes glow { 0%, 100% { box-shadow: 0 2px 0 rgba(0,0,0,.18), 0 0 0 0 rgba(245,183,45,.0); } 50% { box-shadow: 0 2px 0 rgba(0,0,0,.18), 0 0 0 5px rgba(245,183,45,.55); } }
+.door.locked { background: var(--locked); color: var(--locked-ink); box-shadow: none; border: 2px dashed var(--line); }
+.door.locked::before, .door.locked::after { display: none; }
+.door.locked .num { background: transparent; border-color: var(--line); color: var(--locked-ink); }
+.door.opened { background: var(--opened); color: var(--ink); box-shadow: inset 0 0 0 2px var(--t-gold); }
+.door.opened::before, .door.opened::after { display: none; }
+.door.opened .icon { font-size: clamp(1.8rem, 8vw, 2.6rem); line-height: 1; }
+.door.opened .small { position: absolute; top: 6px; left: 9px; font-family: "Mountains of Christmas", cursive; font-weight: 700; font-size: 1rem; }
+.door.shake { animation: shake .4s; }
+@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px) rotate(-2deg); } 75% { transform: translateX(5px) rotate(2deg); } }
+
+footer { text-align: center; padding: 8px 18px 36px; color: var(--muted); font-size: .95rem; }
+
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-weight: 700; transition: opacity .2s, transform .2s; z-index: 50; max-width: 90vw; text-align: center; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* sheet */
+.overlay { position: fixed; inset: 0; background: rgba(5, 18, 15, .6); display: none; align-items: flex-end; justify-content: center; z-index: 40; }
+.overlay.open { display: flex; }
+.sheet { background: var(--sheet); width: 100%; max-width: 560px; max-height: 94dvh; max-height: 94vh; overflow-y: auto; border-radius: 22px 22px 0 0; padding: 18px 18px calc(24px + env(safe-area-inset-bottom, 0px)); animation: rise .28s ease-out; position: relative; }
+@supports (height: 1dvh) { .sheet { max-height: 94dvh; } }
+@media (min-width: 720px) { .overlay { align-items: center; } .sheet { border-radius: 22px; } }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.sheet-head h2 { margin: 0; font-size: 2rem; line-height: 1; color: var(--t-cran); }
+:root[data-theme="dark"] .sheet-head h2 { color: #FF8A9B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sheet-head h2 { color: #FF8A9B; } }
+.close { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line); background: transparent; font-size: 1.5rem; line-height: 1; }
+
+.letter { background: var(--paper); border: 2px solid var(--line); border-radius: 16px; padding: 20px 20px 18px; }
+.letter .greet { font-family: "Mountains of Christmas", "Chalkboard SE", cursive; font-weight: 700; font-size: 1.9rem; line-height: 1.1; margin: 0 0 14px; }
+.letter .stanza { margin: 0 0 14px; font-size: 1.08rem; }
+.letter .sign { margin: 18px 0 4px; font-family: "Mountains of Christmas", cursive; font-weight: 700; font-size: 1.6rem; line-height: 1.2; }
+.letter .ps { margin: 12px 0 0; color: var(--muted); font-size: .98rem; }
+
+.photo-wrap p { margin: 14px 4px 0; font-size: 1.08rem; }
+.polaroid { margin: 4px auto 0; max-width: 440px; background: #fff; padding: 12px 12px 16px; border-radius: 6px; box-shadow: 0 10px 24px -12px rgba(0,0,0,.55); transform: rotate(-1.6deg); }
+.polaroid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; background: #cfd8d6; }
+.polaroid figcaption { margin-top: 12px; text-align: center; color: #2a2a2a; font-family: "Mountains of Christmas", "Chalkboard SE", cursive; font-weight: 700; font-size: 1.45rem; line-height: 1.15; }
+
+.ticket { position: relative; background: var(--paper); border: 3px dashed var(--t-cran); border-radius: 16px; padding: 22px 18px 18px; text-align: center; }
+:root[data-theme="dark"] .ticket { border-color: #FF8A9B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ticket { border-color: #FF8A9B; } }
+.ticket .kicker { margin: 0; font-weight: 800; color: var(--muted); font-size: .95rem; }
+.ticket h3 { margin: 4px 0 6px; font-family: "Mountains of Christmas", "Chalkboard SE", cursive; font-size: 2.2rem; line-height: 1.05; }
+.ticket .good { margin: 0 0 14px; font-weight: 700; }
+.ticket ul { list-style: none; margin: 0 0 14px; padding: 0; text-align: left; }
+.ticket li { display: flex; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+.ticket li .e { font-size: 1.4rem; line-height: 1.3; }
+.ticket .fine { margin: 0 0 16px; font-size: .84rem; color: var(--muted); font-style: italic; }
+.btn { display: inline-block; border: 0; border-radius: 999px; padding: 12px 22px; font-weight: 800; background: var(--t-cran); color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.btn.alt { background: transparent; color: var(--ink); border: 2px solid var(--line); box-shadow: none; padding: 8px 16px; }
+.btn:active { transform: translateY(2px); }
+.stamp { display: none; margin: 4px auto 0; padding: 8px 18px; width: fit-content; border: 4px solid var(--t-pine); color: var(--t-pine); border-radius: 10px; font-family: "Mountains of Christmas", cursive; font-weight: 700; font-size: 2rem; line-height: 1; transform: rotate(-5deg); }
+:root[data-theme="dark"] .stamp { color: #6FE0B5; border-color: #6FE0B5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stamp { color: #6FE0B5; border-color: #6FE0B5; } }
+.ticket.redeemed .stamp { display: block; }
+.ticket.redeemed .redeem { display: none; }
+.after { display: none; margin: 12px 0 0; font-weight: 700; }
+.ticket.redeemed .after { display: block; }
+
+/* chess */
+.chess p.intro { margin: 0 0 12px; font-size: 1.04rem; }
+.chess .turn { margin: 0 0 8px; font-weight: 800; }
+.board-wrap { display: flex; justify-content: center; }
+.board { --sq: min(10.8vw, 52px); display: grid; grid-template-columns: repeat(8, var(--sq)); grid-template-rows: repeat(8, var(--sq)); border: 4px solid var(--t-pine); border-radius: 6px; background: var(--t-pine); touch-action: manipulation; }
+.board.shake { animation: shake .4s; }
+.sq { position: relative; padding: 0; border: 0; border-radius: 0; width: var(--sq); height: var(--sq); display: grid; place-items: center; font-size: calc(var(--sq) * .82); line-height: 1; background: var(--sq-light); -webkit-tap-highlight-color: transparent; }
+.sq.dk { background: var(--sq-dark); }
+.sq.last { box-shadow: inset 0 0 0 100px var(--sq-last); }
+.sq.sel { box-shadow: inset 0 0 0 3px var(--sq-sel), inset 0 0 0 100px rgba(245,183,45,.4); }
+.sq .pc { font-family: "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", "Noto Sans Symbols 2", serif; pointer-events: none; }
+.sq .pc.w { color: #FFFDF5; text-shadow: 1px 0 #1a1a1a, -1px 0 #1a1a1a, 0 1px #1a1a1a, 0 -1px #1a1a1a, 1px 1px #1a1a1a, -1px -1px #1a1a1a, 1px -1px #1a1a1a, -1px 1px #1a1a1a; }
+.sq .pc.b { color: #151515; text-shadow: 0 0 1px rgba(255,255,255,.5); }
+.sq .co { position: absolute; font-style: normal; font-size: .6rem; font-weight: 800; line-height: 1; color: var(--sq-dark); pointer-events: none; }
+.sq.dk .co { color: var(--sq-light); }
+.sq .co.rk { top: 2px; left: 3px; }
+.sq .co.fl { bottom: 2px; right: 3px; }
+.moves { min-height: 1.6em; margin: 12px 0 0; text-align: center; font-weight: 800; }
+.msg { min-height: 1.6em; margin: 6px 0 0; text-align: center; font-weight: 700; color: var(--muted); }
+.msg.bad { color: var(--t-cran); }
+:root[data-theme="dark"] .msg.bad { color: #FF8A9B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .msg.bad { color: #FF8A9B; } }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+.win { display: none; margin-top: 16px; padding: 16px; border-radius: 14px; background: var(--opened); border: 2px solid var(--t-gold); }
+.win.show { display: block; }
+.win h3 { margin: 0 0 6px; font-family: "Mountains of Christmas", cursive; font-size: 1.9rem; line-height: 1.1; }
+.win p { margin: 0 0 8px; }
+.win p:last-child { margin: 0; }
+.reveal { display: none; margin-top: 10px; text-align: center; font-weight: 800; }
+.reveal.show { display: block; }
+
+.elves { text-align: center; padding: 26px 8px; }
+.elves .big { font-size: 3rem; line-height: 1; }
+.elves h3 { margin: 10px 0 6px; font-family: "Mountains of Christmas", cursive; font-size: 2rem; }
+.elves p { margin: 0; color: var(--muted); }
+
+/* wordle + quiz */
+.wordle .intro, .quiz .intro { margin: 0 0 10px; font-size: 1.04rem; }
+.wordle .clue { margin: 0 0 12px; font-weight: 700; color: var(--muted); }
+.wgrid { --tile: min(14vw, 54px); display: grid; gap: 6px; justify-content: center; margin: 0 auto 8px; }
+.wrow { display: grid; grid-template-columns: repeat(5, var(--tile)); gap: 6px; }
+.wt { width: var(--tile); height: var(--tile); display: grid; place-items: center; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 800; font-size: calc(var(--tile) * .5); line-height: 1; }
+.wt.f { border-color: var(--muted); }
+.wt.g, .wk.g { background: #2A8366; border-color: #2A8366; color: #fff; }
+.wt.y, .wk.y { background: var(--t-gold); border-color: var(--t-gold); color: var(--on-gold); }
+.wt.x, .wk.x { background: #5E726D; border-color: #5E726D; color: #fff; }
+.wkeys { display: grid; gap: 6px; margin-top: 10px; }
+.wkrow { display: flex; gap: 4px; justify-content: center; }
+.wk { flex: 1 1 0; max-width: 40px; min-width: 0; height: 46px; border: 0; border-radius: 8px; background: var(--locked); color: var(--ink); font-weight: 800; padding: 0; }
+.wk.wide { max-width: 64px; flex: 1.6 1 0; font-size: .78rem; }
+.qtext { margin: 4px 0 12px; font-family: "Mountains of Christmas", "Chalkboard SE", cursive; font-size: 1.75rem; line-height: 1.12; }
+.opts { display: grid; gap: 8px; }
+.opt { text-align: left; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); font-weight: 700; }
+.opt.right { background: #2A8366; border-color: #2A8366; color: #fff; }
+.opt.wrong { opacity: .5; text-decoration: line-through; }
+
+.song { text-align: center; }
+.song .disc { font-size: 3rem; line-height: 1; }
+.song .stitle { margin: 6px 0 0; font-family: "Mountains of Christmas", "Chalkboard SE", cursive; font-size: 2.4rem; line-height: 1.05; }
+.song .sartist { margin: 2px 0 12px; font-weight: 800; color: var(--muted); }
+.song .sintro, .song .smean { margin: 0 0 14px; text-align: left; }
+.song a.btn { text-decoration: none; margin-bottom: 6px; }
+.song .hint { margin: 0 0 14px; font-size: .88rem; color: var(--muted); }
+.lesson { text-align: left; background: var(--paper); border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-top: 12px; }
+.lesson .lh { margin: 0 0 8px; font-weight: 800; color: var(--muted); }
+.lesson .es { margin: 0; font-weight: 800; font-size: 1.12rem; font-style: italic; }
+.lesson .en { margin: 4px 0 0; color: var(--muted); }
+.lesson .kid { margin: 12px 0 0; font-weight: 800; }
+.lesson .btn { margin-top: 12px; }
+
+.qimg { display: block; max-width: 100%; max-height: 46vh; width: auto; height: auto; margin: 0 auto 12px; border-radius: 12px; background: var(--locked); }
+
+.memory .intro { margin: 0 0 10px; font-size: 1.04rem; }
+.mstat { display: flex; justify-content: space-between; margin: 0 2px 10px; font-weight: 800; color: var(--muted); }
+.mgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mcard { position: relative; aspect-ratio: 1 / 1; padding: 0; border: 0; background: none; perspective: 700px; -webkit-tap-highlight-color: transparent; }
+.mcard .mi { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; transition: transform .35s; }
+.mcard.up .mi { transform: rotateY(180deg); }
+.mcard .mf { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 12px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mcard .mback { color: #fff; font-size: 2rem; border: 3px solid rgba(255,255,255,.6); background-color: var(--t-pine); background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.14) 0 8px, transparent 8px 16px); }
+.mcard:nth-child(3n+1) .mback { background-color: var(--t-cran); }
+.mcard:nth-child(3n+3) .mback { background-color: var(--t-gold); color: var(--on-gold); border-color: rgba(58,42,0,.35); }
+.mcard .mfront { transform: rotateY(180deg); background: #fff; }
+.mcard .mfront img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 30%); }
+.mcard.done .mfront { box-shadow: inset 0 0 0 4px var(--t-gold); }
+.mcard:disabled { cursor: default; }
+.mmsg { min-height: 3em; margin: 12px 0 0; text-align: center; font-weight: 700; }
+.scrap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+.scrap figure { margin: 0; background: #fff; padding: 8px 8px 10px; border-radius: 6px; box-shadow: 0 8px 18px -10px rgba(0,0,0,.55); }
+.scrap figure:nth-child(odd) { transform: rotate(-1.2deg); }
+.scrap figure:nth-child(even) { transform: rotate(1.2deg); }
+.scrap img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: var(--pos, 50% 30%); border-radius: 2px; background: #cfd8d6; }
+.scrap figcaption { margin-top: 8px; color: #222; font-weight: 800; font-size: .85rem; line-height: 1.25; }
+.scrap figcaption span { display: block; margin-top: 3px; font-weight: 600; color: #555; font-size: .78rem; }
+
+.cd-hero { display: inline-block; margin: 10px auto 0; padding: 4px 14px; border-radius: 999px; background: var(--t-cran); color: #fff; font-weight: 800; font-size: .92rem; }
+.cdwrap { text-align: center; margin: 0 0 12px; }
+.cd { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--t-gold); color: var(--on-gold); font-weight: 800; font-size: .85rem; }
+.wyr .intro { margin: 0 0 10px; font-size: 1.04rem; }
+.wlist { list-style: none; margin: 12px 0 0; padding: 0; }
+.wlist li { padding: 9px 0; border-top: 1px solid var(--line); }
+.wlist li b { display: block; font-size: .85rem; color: var(--muted); }
+.lesson .body { margin: 0; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<header class="hero">
+  <h1 class="display">Josh’s 24 Days of Christmas</h1>
+  <p class="from display">with love, from Macy</p>
+  <p class="status" id="status" aria-live="polite"></p>
+  <span class="cd-hero" id="cdHero" hidden></span>
+  <span class="preview-note" id="previewNote" hidden>Preview mode: every door is unlocked</span>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>Made with love, one door at a time. 🎄</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="overlay" id="overlay">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet">
+    <div class="sheet-head">
+      <h2 class="display" id="sheetTitle"></h2>
+      <button class="close" id="closeBtn" aria-label="Close">×</button>
+    </div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var YEAR = 2026;
+  var MONTH = 11; // December
+  var PHOTO = "/merrychristmasjosh/img/photo.jpg";
+  var QP = ["/merrychristmasjosh/img/quiz1.jpg", "/merrychristmasjosh/img/quiz2.jpg", "/merrychristmasjosh/img/quiz3.jpg", "/merrychristmasjosh/img/quiz4.jpg", "/merrychristmasjosh/img/quiz5.jpg", "/merrychristmasjosh/img/quiz6.jpg"];
+  var MP = ["/merrychristmasjosh/img/memory1.jpg", "/merrychristmasjosh/img/memory2.jpg", "/merrychristmasjosh/img/memory3.jpg", "/merrychristmasjosh/img/memory4.jpg", "/merrychristmasjosh/img/memory5.jpg", "/merrychristmasjosh/img/memory6.jpg"];
+  var PUZZLES = {"immortal": {"fen": "r1b1k1nr/p2p1ppp/n2B4/1p1NPN1P/6P1/3P1Q2/P1P1K3/q5b1 w kq - 2 21", "nodes": {"r1bk3r/p2p1pNp/n2B1n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 w - - 0 23": {"d6e7": {"san": "Be7#", "after": "r1bk3r/p2pBpNp/n4n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 b - - 1 23", "mate": true}}, "r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 w - - 1 22": {"f3f6": {"san": "Qf6+", "after": "r1bk2nr/p2p1pNp/n2B1Q2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 b - - 2 22", "mate": false, "reply": {"uci": "g8f6", "san": "Nxf6", "after": "r1bk3r/p2p1pNp/n2B1n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 w - - 0 23"}}}, "r1b1k1nr/p2p1ppp/n2B4/1p1NPN1P/6P1/3P1Q2/P1P1K3/q5b1 w kq - 2 21": {"f5g7": {"san": "Nxg7+", "after": "r1b1k1nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 b kq - 0 21", "mate": false, "reply": {"uci": "e8d8", "san": "Kd8", "after": "r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 w - - 1 22"}}}}, "line": ["Nxg7+", "Kd8", "Qf6+", "Nxf6", "Be7#"], "finalFen": "r1bk3r/p2pBpNp/n4n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 b - - 1 23", "mateIn": 3, "solution": "21. Nxg7+ Kd8 22. Qf6+ Nxf6 23. Be7#", "hints": ["Sometimes the strongest move is the one that looks reckless. Start with a check.", "Your knight starts the party, your queen sacrifices herself, and a bishop delivers the final blow."], "winText1": "That was the finale of the Immortal Game (Anderssen vs. Kieseritzky, 1851). White gave up a bishop, both rooks, and the queen, and still won with checkmate.", "winText2": "Okay, so you really are VERY good at chess. Proof accepted. 🎄"}};
+  PUZZLES.lasker = {"fen": "rn3r2/pbppq1p1/1p2pN1k/4N3/3P4/3B4/PPP2PPP/R3K2R w KQ - 1 13", "nodes": {"rn3r2/p1ppq1p1/1p2pN2/8/3P1PN1/6Pk/PPP3bP/R3KB1R w KQ - 3 17": {"g4f2": {"san": "Nf2#", "after": "rn3r2/p1ppq1p1/1p2pN2/8/3P1P2/6Pk/PPP2NbP/R3KB1R b KQ - 4 17", "mate": true}}, "rn3r2/pbppq1p1/1p2pN2/8/3P1PN1/3B2Pk/PPP4P/R3K2R w KQ - 1 16": {"d3f1": {"san": "Bf1+", "after": "rn3r2/pbppq1p1/1p2pN2/8/3P1PN1/6Pk/PPP4P/R3KB1R b KQ - 2 16", "mate": false, "reply": {"uci": "b7g2", "san": "Bg2", "after": "rn3r2/p1ppq1p1/1p2pN2/8/3P1PN1/6Pk/PPP3bP/R3KB1R w KQ - 3 17"}}}, "rn3r2/pbppq1p1/1p2pN2/8/3P1PNk/3B4/PPP3PP/R3K2R w KQ - 1 15": {"g2g3": {"san": "g3+", "after": "rn3r2/pbppq1p1/1p2pN2/8/3P1PNk/3B2P1/PPP4P/R3K2R b KQ - 0 15", "mate": false, "reply": {"uci": "h4h3", "san": "Kh3", "after": "rn3r2/pbppq1p1/1p2pN2/8/3P1PN1/3B2Pk/PPP4P/R3K2R w KQ - 1 16"}}}, "rn3r2/pbppq1p1/1p2pN2/6k1/3P2N1/3B4/PPP2PPP/R3K2R w KQ - 3 14": {"f2f4": {"san": "f4+", "after": "rn3r2/pbppq1p1/1p2pN2/6k1/3P1PN1/3B4/PPP3PP/R3K2R b KQ - 0 14", "mate": false, "reply": {"uci": "g5h4", "san": "Kh4", "after": "rn3r2/pbppq1p1/1p2pN2/8/3P1PNk/3B4/PPP3PP/R3K2R w KQ - 1 15"}}}, "rn3r2/pbppq1p1/1p2pN1k/4N3/3P4/3B4/PPP2PPP/R3K2R w KQ - 1 13": {"e5g4": {"san": "Neg4+", "after": "rn3r2/pbppq1p1/1p2pN1k/8/3P2N1/3B4/PPP2PPP/R3K2R b KQ - 2 13", "mate": false, "reply": {"uci": "h6g5", "san": "Kg5", "after": "rn3r2/pbppq1p1/1p2pN2/6k1/3P2N1/3B4/PPP2PPP/R3K2R w KQ - 3 14"}}}}, "line": ["Neg4+", "Kg5", "f4+", "Kh4", "g3+", "Kh3", "Bf1+", "Bg2", "Nf2#"], "finalFen": "rn3r2/p1ppq1p1/1p2pN2/8/3P1P2/6Pk/PPP2NbP/R3KB1R b KQ - 4 17", "mateIn": 5, "solution": "13. Neg4+ Kg5 14. f4+ Kh4 15. g3+ Kh3 16. Bf1+ Bg2 17. Nf2#", "hints": ["Every White move here is a check. Start by checking the king with a knight.", "After the king runs to g5, remember that pawns can give check too. Use them to herd the king toward the h-file.", "The king ends up on h3. A bishop check forces Black to block, and a knight check finishes the job."], "wrongMsg": "Not the move, or not fast enough. You have five moves, and every one is a check.", "winText1": "That’s the finale of Lasker vs. Thomas (London, 1912), played after Lasker gave up his queen on move 11. Every move was a check, and the king had nowhere to hide.", "winText2": "Okay, that’s two of these in a row. I’m officially impressed. 🎄"};
+
+  /* ---------- storage (guarded: it can be empty or unavailable) ---------- */
+  var mem = {};
+  var store = {
+    get: function (k, d) {
+      try {
+        var v = window.localStorage.getItem("adv26:" + k);
+        if (v === null) return k in mem ? mem[k] : d;
+        return JSON.parse(v);
+      } catch (e) { return k in mem ? mem[k] : d; }
+    },
+    set: function (k, v) {
+      mem[k] = v;
+      try { window.localStorage.setItem("adv26:" + k, JSON.stringify(v)); } catch (e) { /* ignore */ }
+    }
+  };
+
+  /* ---------- content ---------- */
+  var DAYS = {
+    1: {
+      type: "note", icon: "✉️", title: "Welcome!",
+      greeting: "Hi Josh, Merry Christmas! 🎄",
+      stanzas: [
+        ["24 days until Santa’s on his way,", "so I’ve made you a calendar to brighten each day.", "Behind every door is a little surprise,", "something to make you smile (or roll your eyes)."],
+        ["I hope each day brings a little more cheer,", "and reminds you how much I wish I could be near.", "You’re the star on my tree, the bow on my gift,", "the sweetest reason my spirits lift."],
+        ["No peeking ahead, let the surprises await,", "each little door has its own special date.", "Open one door, then save some for more,", "I’ve got 24 days of love in store."],
+        ["So here’s to the magic that Christmas can bring,", "to all of our memories and the joy that they bring.", "And although we’re apart this holiday season,", "you’re close to my heart, and that’s all the reason."]
+      ],
+      sign: "Ho ho ho-pe you love it! 🎅<br>Love, Macy ❤️",
+      ps: "P.S. Even from far away, a little piece of my love is waiting behind every door. 💌"
+    },
+    2: {
+      type: "chess", icon: "♞", title: "Checkmate Challenge", puzzle: "immortal",
+      intro: "Because you’re VERY good at chess, I’m not doing easy puzzles. White to move, mate in 3. Tap a piece, then tap where it goes."
+    },
+    3: {
+      type: "photo", icon: "📸", title: "A Sweet Treat",
+      img: PHOTO,
+      alt: "Josh sticking out his tongue to lick Macy’s cheek, with Christmas lights glowing behind them",
+      caption: "Exhibit A: the lick heard ’round the bar 🍭",
+      text: "Most advent calendars are filled with sweet treats. This one comes with a sweet picture of you licking my face. I hope it’s just as sweet. (And you haven’t broken your December no-snacking challenge. Tempting, though.) 😘"
+    },
+    4: {
+      type: "coupon", icon: "🎟️", title: "Date Night",
+      kicker: "One (1) virtual",
+      head: "Date Night",
+      good: "Good any night you’re free. All on me.",
+      items: [
+        ["🌙", "I stay up late so we can do it together. As late as it takes."],
+        ["🍕", "Dinner: we order DoorDash (or do a Trader Joe’s run) and get the exact same thing. My treat."],
+        ["🚢", "Game: Battleship. The one game where you’re <em>not</em> supposed to see the other person’s board, so it’s perfect for a video call."]
+      ],
+      fine: "Fine print: peeking is cheating, and this coupon never expires (but it would like to be used soon).",
+      after: "Screenshot this and text me which night you want. I’ll bring the appetite and the trash talk. 📱"
+    }
+  };
+
+  DAYS[5] = {
+    type: "wordle", icon: "🟩", title: "Josh’s Wordle",
+    intro: "Three words, six tries each. Green means right letter, right spot. Gold means right letter, wrong spot. Any five letters count as a guess, so go wild.",
+    rounds: [
+      { word: "SHARK", clue: "Clue: my favorite animal since our kayak trip in La Jolla Shores. (We even built a Lego one on the beach.)" },
+      { word: "APPLE", clue: "Clue: the fruit in the yummy fritter we ate on our Christmas tree trip with your family." },
+      { word: "SNOWY", clue: "Clue: how Truckee will look when you visit. Frosty the Snowman approved." }
+    ],
+    winTitle: "Shark. Apple. Snowy. 💘",
+    winText: "Moral of the story: I love doing literally anything with you, whether it’s spotting sharks from a kayak, picking out a Christmas tree, or doing absolutely nothing. I can’t wait to build a snowman with you!! ⛄ ❤️"
+  };
+  DAYS[6] = {
+    type: "quiz", icon: "❓", title: "How Well Do You Know Macy?",
+    intro: "Five questions about me. No pressure. (A little pressure.)",
+    questions: [
+      { q: "Where did Macy grow up?", opts: ["Santa Barbara, California", "Truckee, California", "Park City, Utah", "Boulder, Colorado"], a: 1, note: "Truckee, up by Lake Tahoe. Snow is in my blood." },
+      { q: "What state did Macy go to high school in?", opts: ["California", "Massachusetts", "Connecticut", "Vermont"], a: 2, note: "Connecticut! Boarding school, far from the Truckee snow." },
+      { q: "How many piercings does Macy have?", opts: ["6", "8", "10", "12"], a: 2, note: "Ten. Yes, I’m counting every single one." },
+      { q: "What does Macy do at Adobe?", opts: ["Professional Photoshop tester", "Graphic designer", "Business Development Rep", "Software engineer"], a: 2, note: "A BDR. I get paid to make friends with strangers." },
+      { q: "How many nipples was Macy born with?", opts: ["Two, like everyone else", "Three", "Four", "Five (overachiever)"], a: 1, note: "Three! I had the extra one removed. Now you have a fun fact for parties." }
+    ],
+    wrong: ["Nope. Try again!", "Ouch. Not quite.", "Rude. Guess again."],
+    tiers: [
+      { min: 5, text: "Perfect score. Boyfriend of the year. 🏆" },
+      { min: 3, text: "Solid. You’ve clearly been listening. 🎄" },
+      { min: 0, text: "We need to talk. (Kidding. I love you.) 💘" }
+    ]
+  };
+
+  DAYS[7] = {
+    type: "note", icon: "💌", title: "Reasons I Love You",
+    greeting: "A very incomplete list of reasons I love you 💌",
+    stanzas: [
+      ["🤓 You’re so smart, and such a nerd. (There is a 3D printer in your bedroom. I rest my case.)"],
+      ["😂 You’re so funny, always down for an adventure, and you humor even my wildest wishes."],
+      ["🧭 You have a great moral compass. You make up your mind about what’s right and wrong, and you stand by it."],
+      ["🫶 I love your family, and I love how caring you are, with them and with me."],
+      ["💪 You’re determined, and you have so many hobbies. Chess, surfing, 3D printing… the list keeps growing, and somehow you’re great at all of them."]
+    ],
+    sign: "Love, Macy ❤️",
+    ps: "P.S. The 3D printer in your bedroom is a top-tier feature. Never change."
+  };
+  DAYS[8] = {
+    type: "song", icon: "🎶", title: "Song Drop",
+    song: "Feliz Navidad", artist: "José Feliciano",
+    url: "https://www.youtube.com/results?search_query=Feliz+Navidad+Jose+Feliciano",
+    intro: "Today’s song is a Christmas classic. Press play, then stick around for your Spanish lesson.",
+    meaning: "Feliz Navidad means “Merry Christmas.” The whole song is a wish for a merry Christmas and a happy new year, and that’s my wish for you too.",
+    lesson: { es: "Te deseo una Navidad llena de amor y risas.", en: "I wish you a Christmas full of love and laughter." },
+    joke: { es: "Te quiero muchísimo y quiero pellizcarte ese traserito tan lindo.", en: "I love you so much and I want to pinch that cute little butt of yours.", ask: "Is that really in the song?", reveal: "Just kidding. It doesn’t say that. 😇" }
+  };
+
+  DAYS[9] = {
+    type: "quiz", icon: "🏄", title: "Surf & Golf Trivia",
+    intro: "Six questions, half surf and half golf. Pro-level niche. No mercy.",
+    questions: [
+      { q: "Which Hawaiian Olympic swimmer is known as the father of modern surfing?", opts: ["Eddie Aikau", "Duke Kahanamoku", "Gerry Lopez", "Kelly Slater"], a: 1, note: "Duke Kahanamoku. He won Olympic gold in swimming and spread surfing around the world." },
+      { q: "What do you call a score of three under par on a single hole?", opts: ["Eagle", "Condor", "Albatross", "Birdie"], a: 2, note: "An albatross, also called a double eagle. Very rare. (A condor, four under, is even rarer.)" },
+      { q: "Which Australian shaper introduced the three-fin “thruster” setup in 1980?", opts: ["Tom Blake", "Bob Simmons", "Simon Anderson", "Greg Noll"], a: 2, note: "Simon Anderson. His thruster changed surfboard design for good." },
+      { q: "Which major championship has been played at Torrey Pines, just up the road from La Jolla?", opts: ["The Masters", "The Open Championship", "The PGA Championship", "The U.S. Open"], a: 3, note: "The U.S. Open, in 2008 and 2021. Tiger won in 2008 on a badly injured leg, and Jon Rahm won in 2021." },
+      { q: "What is the slogan of the big-wave contest held in Eddie Aikau’s memory at Waimea Bay?", opts: ["“Send it”", "“Ride the thunder”", "“Eddie would go”", "“Respect the bay”"], a: 2, note: "“Eddie would go.” The contest only runs when the waves are enormous." },
+      { q: "What is the maximum number of clubs you can carry in your golf bag?", opts: ["12", "13", "14", "15"], a: 2, note: "14 clubs. Carry more and you get penalized." }
+    ],
+    wrong: ["Wipeout! Try again.", "Shanked it. Try again.", "Not quite, kook. Try again."],
+    tiers: [
+      { min: 6, text: "Perfect. A tour card and a spot in the lineup. 🏆" },
+      { min: 4, text: "Solid. Nice swing, nice paddle. 🤙" },
+      { min: 0, text: "Back to the driving range (and the shoreline). 😉" }
+    ]
+  };
+  DAYS[10] = {
+    type: "coupon", icon: "💆", title: "Massage Coupon",
+    kicker: "One (1) free",
+    head: "20-Minute Back Massage",
+    good: "Good for one back massage, delivered by Macy.",
+    items: [
+      ["⏱️", "20 full minutes, timed. No cutting it short."],
+      ["💪", "You pick the pressure: gentle, medium, or “I’ll feel this tomorrow.”"],
+      ["📍", "Redeemable in person, the next time we’re together."]
+    ],
+    fine: "Fine print: valid on bare backs only, no trading it for chores, and this coupon never expires.",
+    after: "Show me this next time we’re together and I’ll start the timer. ⏱️"
+  };
+  DAYS[11] = {
+    type: "quiz", icon: "📷", title: "Guess the Photo",
+    intro: "Six photos from our year. Do you remember where each one was taken?",
+    questions: [
+      { q: "Where and when was this one?", img: QP[0], alt: "Josh and Macy in a close selfie under a bright blue sky, Macy in a red cardigan", opts: ["Torrey Pines on the Fourth of July", "La Jolla Shores on Valentine’s Day", "Coronado on New Year’s Eve", "Truckee at Thanksgiving"], a: 1, note: "La Jolla Shores on Valentine’s Day. Best blue sky ever." },
+      { q: "Where was this taken?", img: QP[1], alt: "Josh playing an acoustic guitar on a sunny balcony, with pink flowers on a table in the foreground", opts: ["Your old Ensenada balcony", "My apartment in New York", "A rooftop bar in Truckee", "A beach house in La Jolla"], a: 0, note: "Your old Ensenada balcony. A private guitar concert, with a very photogenic flower." },
+      { q: "Where was this taken?", img: QP[2], alt: "Josh and Macy smiling in wetsuits in a garage", opts: ["On the beach, right after surfing", "At the wetsuit shop", "In the garage, right before surfing", "On a boat in La Jolla"], a: 2, note: "The garage, right before surfing. Zipped up and ready." },
+      { q: "Where and when was this one?", img: QP[3], alt: "Josh and Macy in sunglasses and red, white and blue bead necklaces in front of a white-railed porch", opts: ["San Diego on Memorial Day", "Truckee on the Fourth of July", "Central Park on Labor Day", "Lake Tahoe on Halloween"], a: 1, note: "Truckee on the Fourth of July. Beads, sunglasses, and a very festive porch." },
+      { q: "Where was this picnic?", img: QP[4], alt: "Macy leaning back against Josh on a picnic blanket in a sunny park", opts: ["Balboa Park", "The lawn at USD", "Central Park in New York", "Golden Gate Park"], a: 2, note: "Central Park in NYC. You make a great backrest." },
+      { q: "Where was this dinner?", img: QP[5], alt: "Josh about to eat dinner at a restaurant table with an ocean view behind him", opts: ["A diner in Truckee", "George’s at the Cove in La Jolla", "A rooftop in New York", "A sushi spot in Coronado"], a: 1, note: "George’s at the Cove in La Jolla, with the ocean behind you. Caught mid-bite. 🍽️" }
+    ],
+    wrong: ["Nope. Try again!", "Not quite. Think back!", "Hmm, so close. Try again."],
+    tiers: [
+      { min: 6, text: "Perfect memory. I’m impressed. 🏆" },
+      { min: 4, text: "Pretty good memory. 💘" },
+      { min: 0, text: "Time to make some new memories. (Starting now.) 💘" }
+    ]
+  };
+
+  DAYS[12] = {
+    type: "memory", icon: "🃏", title: "Memory Match",
+    intro: "Twelve cards, six pairs of photos from our year. Tap two cards to flip them. Every pair you find unlocks the story behind it.",
+    cards: [
+      { img: MP[0], pos: "30% 0%", alt: "Josh in a gray hoodie and sunglasses, smiling on a stairway above the beach in Del Mar", cap: "A hike in Del Mar", note: "Ocean views and a very good hoodie." },
+      { img: MP[1], pos: "55% 0%", alt: "Josh smiling over Macy’s shoulder at night in front of a graffiti wall in New York", cap: "Outside a bar on a drunken night in NYC", note: "A great night. We remember most of it." },
+      { img: MP[2], pos: "50% 50%", alt: "Film photo of Josh and Macy smiling in front of a mirror with pink streamers", cap: "The Valentine’s Day pregame at the triplex", note: "Film camera, pink streamers, big smiles." },
+      { img: MP[3], pos: "50% 100%", alt: "Macy and Josh smiling at a table at The Shout House in San Diego", cap: "The Shout House in San Diego", note: "Dueling pianos and a great night out." },
+      { img: MP[4], pos: "50% 18%", alt: "Josh asleep on a gray couch with his head on a pillow", cap: "Josh asleep on my couch, before we were even dating", note: "It was the night of Ethan’s sister’s birthday, and I couldn’t wake him up." },
+      { img: MP[5], pos: "40% 0%", alt: "Josh smiling at a kitchen sink, holding up greasy hands", cap: "Sap on his hands from the Christmas tree in El Dorado Hills", note: "So he covered them in peanut butter to get it off." }
+    ],
+    tiers: [
+      { max: 10, text: "Elite memory. I’m impressed." },
+      { max: 16, text: "Nice memory." },
+      { max: 999, text: "It took a few tries, but every flip was worth it." }
+    ],
+    winEnd: "Six memories down. Here’s to making a lot more. 💘"
+  };
+  DAYS[14] = {
+    type: "chess", icon: "♟️", title: "Checkmate Challenge", puzzle: "lasker",
+    intro: "Hard mode. White just sacrificed the queen and now has a king hunt to finish. White to move, mate in 5, and every White move is a check. Tap a piece, then tap where it goes."
+  };
+
+  DAYS[15] = {
+    type: "wyr", icon: "🎲", title: "Would You Rather",
+    intro: "Seven questions, couple edition. There are no wrong answers. (I’m keeping score anyway.)",
+    end: "Screenshot your answers and send them to me. I’ll tell you mine when I see you. 💘",
+    questions: [
+      { short: "Snowman or Lego shark", q: "Would you rather build a snowman in Truckee or build a Lego shark on the beach in La Jolla?",
+        opts: [ { t: "A snowman in Truckee ⛄", r: "Frosty approved. I can’t wait to build one with you!" }, { t: "A Lego shark on the beach 🦈", r: "Bigger and better than the last one. Challenge accepted." } ] },
+      { short: "Waves or powder", q: "Would you rather surf perfect waves every day for a month or ski perfect powder every day for a month?",
+        opts: [ { t: "Perfect waves 🏄", r: "Of course. You’d paddle out at sunrise every single day." }, { t: "Perfect powder ⛷️", r: "Spoken like someone who’s about to visit Truckee. I approve." } ] },
+      { short: "No chess or no surfing", q: "Would you rather never play chess again or never surf again?",
+        opts: [ { t: "Never play chess again ♟️", r: "Brutal. The chessboard would be heartbroken." }, { t: "Never surf again 🌊", r: "Brutal. The waves would be heartbroken." } ] },
+      { short: "Fritter or the challenge", q: "Would you rather eat an apple fritter every day or keep your no-snacking challenge going forever?",
+        opts: [ { t: "An apple fritter every day 🍎", r: "Bold. Your December self is shaking." }, { t: "Keep the challenge forever 💪", r: "Discipline. I’m impressed (and a little scared)." } ] },
+      { short: "Surprise visits or letters", q: "Would you rather have me show up unannounced once a month or get a handwritten letter from me every week?",
+        opts: [ { t: "Surprise visits ✈️", r: "Noted. Start checking your doorstep. 😉" }, { t: "Handwritten letters ✉️", r: "Noted. I’m buying more stamps." } ] },
+      { short: "Movie night or Shout House", q: "Would you rather have a cozy movie night in or a loud night out at The Shout House?",
+        opts: [ { t: "A cozy movie night 🎬", r: "Blankets and a good movie. Perfect." }, { t: "A loud night out 🎹", r: "Dueling pianos and good company. Perfect." } ] },
+      { short: "Couch naps", q: "Would you rather fall asleep on my couch again or have me fall asleep on yours?",
+        opts: [ { t: "I fall asleep on your couch again 😴", r: "Round two. I’m keeping the camera ready." }, { t: "You fall asleep on mine 🛋️", r: "Fair is fair. You take the couch, I’ll take the photos." } ] }
+    ]
+  };
+  DAYS[16] = {
+    type: "songsimple", icon: "🎶", title: "Song Drop",
+    song: "All I Want for Christmas Is You", artist: "Mariah Carey",
+    url: "https://www.youtube.com/results?search_query=All+I+Want+for+Christmas+Is+You+Mariah+Carey",
+    intro: "Today’s song is a Christmas classic. Press play and turn it up.",
+    whyHead: "Why I picked it",
+    why: "Because tomorrow I get exactly what I want for Christmas: you. Cheesy? Yes. Do I regret it? No.",
+    rulesHead: "House rules",
+    rules: "You have to sing along out loud, and at least one dance move is required. 💃"
+  };
+  DAYS[17] = {
+    type: "coupon", icon: "🤗", title: "Welcome Hug",
+    kicker: "One (1) extra-long",
+    head: "Welcome Hug",
+    good: "Good the moment I see you.",
+    items: [
+      ["🤗", "Lasts at least a full minute. You decide when it ends."],
+      ["😘", "Kisses included, with interest."],
+      ["📍", "Redeemable the second I see you."]
+    ],
+    fine: "Fine print: no letting go until you say so. Valid for the whole trip.",
+    after: "Come find me. I’ll be the one with open arms. ❤️"
+  };
+  DAYS[18] = {
+    type: "coupon", icon: "🏄", title: "Surf Date",
+    kicker: "One (1) free",
+    head: "Surf Date",
+    good: "Good for one surf session, your choice of spot and time.",
+    items: [
+      ["🏄", "You pick the break and the hour. I’ll be there."],
+      ["🧥", "I bring the wetsuit and the cheering section."],
+      ["🌅", "Early starts are allowed. I promise not to complain (much)."]
+    ],
+    fine: "Fine print: waves and weather permitting. If it’s flat, we switch to a long beach walk.",
+    after: "Tell me where and when, and I’ll be ready. 🌊"
+  };
+  DAYS[19] = {
+    type: "coupon", icon: "♟️", title: "Chess Rematch",
+    kicker: "One (1) friendly",
+    head: "Chess Rematch",
+    good: "Good for one game of chess, you versus me.",
+    items: [
+      ["♟️", "One full game, no takebacks."],
+      ["👑", "Handicap: you start without your queen."],
+      ["🍽️", "Winner picks dinner."]
+    ],
+    fine: "Fine print: no engines, no peeking at puzzle solutions, and losing graciously is required.",
+    after: "Set up the board. I’m bringing my A-game. (I’m not.) ♟️"
+  };
+  DAYS[20] = {
+    type: "coupon", icon: "🥞", title: "Lazy Morning",
+    kicker: "One (1) full",
+    head: "Lazy Morning",
+    good: "Good for one slow morning with nowhere to be.",
+    items: [
+      ["🥞", "Breakfast in bed. (Pancakes aren’t snacks, so it’s challenge-safe.)"],
+      ["🛌", "Blankets, coffee, and zero plans."],
+      ["📵", "Phones stay on the nightstand until noon."]
+    ],
+    fine: "Fine print: valid on our last morning together. Happy tears are allowed.",
+    after: "I’ll start the pancakes. Then we’ll plan the next time I see you. ❤️"
+  };
+
+  /* ---------- date logic ---------- */
+  function isPreview() { return window.location.hash === "#macypreview"; }
+  function unlockTime(n) { return new Date(YEAR, MONTH, n, 0, 0, 0, 0); }
+  function isUnlocked(n) { return isPreview() || new Date().getTime() >= unlockTime(n).getTime(); }
+
+  /* ---------- helpers ---------- */
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  }
+  var opened = store.get("opened", {});
+  var grid = document.getElementById("grid");
+  var overlay = document.getElementById("overlay");
+  var sheetBody = document.getElementById("sheetBody");
+  var sheetTitle = document.getElementById("sheetTitle");
+  var toastEl = document.getElementById("toast");
+  var lastFocus = null;
+  var toastTimer = null;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------- lights ---------- */
+  (function () {
+    var box = document.getElementById("lights");
+    var count = window.innerWidth > 700 ? 22 : 12;
+    for (var i = 0; i < count; i++) box.appendChild(document.createElement("i"));
+  })();
+
+  /* ---------- grid ---------- */
+  var doors = {};
+  function buildGrid() {
+    grid.innerHTML = "";
+    for (var n = 1; n <= 24; n++) {
+      (function (n) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "door c" + ((n - 1) % 3);
+        b.setAttribute("data-n", n);
+        b.addEventListener("click", function () { onDoor(n, b); });
+        grid.appendChild(b);
+        doors[n] = b;
+      })(n);
+    }
+    refresh();
+  }
+
+  function refresh() {
+    var ready = 0, nextLocked = null;
+    for (var n = 1; n <= 24; n++) {
+      var b = doors[n];
+      var un = isUnlocked(n);
+      var op = !!opened[n];
+      var d = DAYS[n];
+      b.classList.remove("locked", "ready", "opened");
+      if (!un) {
+        b.classList.add("locked");
+        b.innerHTML = '<span class="num">' + n + '</span><span class="tag">Dec ' + n + '</span>';
+        b.setAttribute("aria-label", "Door " + n + ", opens December " + n);
+        if (nextLocked === null) nextLocked = n;
+      } else if (op) {
+        b.classList.add("opened");
+        b.innerHTML = '<span class="small">' + n + '</span><span class="icon" aria-hidden="true">' + ((d && d.icon) || "🎁") + '</span>';
+        b.setAttribute("aria-label", "Door " + n + ", opened. Tap to open again");
+      } else {
+        b.classList.add("ready");
+        ready++;
+        b.innerHTML = '<span class="num">' + n + '</span><span class="tag">Open me</span>';
+        b.setAttribute("aria-label", "Door " + n + ", ready to open");
+      }
+    }
+    var s = document.getElementById("status");
+    if (nextLocked === null && ready === 0) {
+      s.textContent = "That’s all 24 doors. Merry Christmas, Josh! 🎄";
+    } else if (ready > 0) {
+      s.textContent = ready === 1 ? "1 door is ready to open." : ready + " doors are ready to open.";
+    } else {
+      s.textContent = "All caught up! The next door opens December " + nextLocked + ".";
+    }
+    document.getElementById("previewNote").hidden = !isPreview();
+    var nowD = new Date();
+    var todayD = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+    var diff = Math.round((new Date(YEAR, MONTH, 17) - todayD) / 86400000);
+    var hero = document.getElementById("cdHero");
+    var ht = "";
+    if (diff > 1) ht = diff + " days until I see you 💘";
+    else if (diff === 1) ht = "1 day until I see you! 💘";
+    else if (diff <= 0 && diff >= -3) ht = "I’m here! Enjoy every minute. 💘";
+    hero.textContent = ht;
+    hero.hidden = !ht;
+  }
+
+  function onDoor(n, btn) {
+    if (!isUnlocked(n)) {
+      btn.classList.remove("shake");
+      void btn.offsetWidth;
+      btn.classList.add("shake");
+      toast("Door " + n + " opens on December " + n + ". No peeking!");
+      return;
+    }
+    openSheet(n, btn);
+  }
+
+  /* ---------- sheet ---------- */
+  function countText(n) {
+    if (n < 17) { var l = 17 - n; return l === 1 ? "1 day until I see you! 💘" : l + " days until I see you 💘"; }
+    if (n === 17) return "I’m here! Day 1 of 4 together 💘";
+    if (n === 18 || n === 19) return "Day " + (n - 16) + " of 4 together 💘";
+    if (n === 20) return "Our last day together. Make it count. 💘";
+    return "";
+  }
+  function openSheet(n, btn) {
+    lastFocus = btn;
+    var d = DAYS[n];
+    sheetTitle.textContent = "Day " + n;
+    sheetBody.innerHTML = "";
+    if (d && RENDER[d.type]) RENDER[d.type](d, sheetBody, n);
+    else RENDER.wrapping(d, sheetBody, n);
+    var cdt = countText(n);
+    if (cdt) {
+      var cw = document.createElement("div");
+      cw.className = "cdwrap";
+      var cs = document.createElement("span");
+      cs.className = "cd";
+      cs.textContent = cdt;
+      cw.appendChild(cs);
+      sheetBody.insertBefore(cw, sheetBody.firstChild);
+    }
+    overlay.classList.add("open");
+    document.documentElement.classList.add("lock");
+    document.getElementById("sheet").scrollTop = 0;
+    if (d && d.type === "wordle") { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } else document.getElementById("closeBtn").focus();
+    if (d && !opened[n]) {
+      opened[n] = true;
+      store.set("opened", opened);
+      refresh();
+    }
+  }
+  function closeSheet() {
+    overlay.classList.remove("open");
+    document.documentElement.classList.remove("lock");
+    sheetBody.innerHTML = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  document.getElementById("closeBtn").addEventListener("click", closeSheet);
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) closeSheet(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && overlay.classList.contains("open")) closeSheet();
+  });
+
+  /* ---------- renderers ---------- */
+  var RENDER = {};
+
+  RENDER.wrapping = function (d, body) {
+    body.innerHTML = '<div class="elves"><div class="big">🎁</div><h3>Still wrapping this one</h3><p>The elves aren’t quite done with today’s surprise. Check back soon!</p></div>';
+  };
+
+  RENDER.note = function (d, body) {
+    var html = '<article class="letter"><h3 class="greet">' + d.greeting + '</h3>';
+    d.stanzas.forEach(function (s) { html += '<p class="stanza">' + s.join("<br>") + "</p>"; });
+    html += '<p class="sign">' + d.sign + "</p>";
+    if (d.ps) html += '<p class="ps">' + d.ps + "</p>";
+    html += "</article>";
+    body.innerHTML = html;
+  };
+
+  RENDER.photo = function (d, body) {
+    body.innerHTML = '<div class="photo-wrap"><figure class="polaroid" style="margin-left:auto;margin-right:auto"><img alt="" src=""><figcaption></figcaption></figure><p></p></div>';
+    var img = body.querySelector("img");
+    img.src = d.img;
+    img.alt = d.alt;
+    body.querySelector("figcaption").textContent = d.caption;
+    body.querySelector(".photo-wrap > p").textContent = d.text;
+  };
+
+  RENDER.coupon = function (d, body, n) {
+    var html = '<div class="ticket" id="ticket"><p class="kicker">' + d.kicker + '</p><h3>' + d.head + '</h3><p class="good">' + d.good + '</p><ul>';
+    d.items.forEach(function (it) { html += '<li><span class="e" aria-hidden="true">' + it[0] + '</span><span>' + it[1] + "</span></li>"; });
+    html += '</ul><p class="fine">' + d.fine + '</p><button type="button" class="btn redeem">Redeem this coupon</button><div class="stamp" aria-hidden="true">REDEEMED</div><p class="after">' + d.after + "</p></div>";
+    body.innerHTML = html;
+    var t = body.querySelector("#ticket");
+    var key = "redeemed" + n;
+    if (store.get(key, false)) t.classList.add("redeemed");
+    body.querySelector(".redeem").addEventListener("click", function () {
+      t.classList.add("redeemed");
+      store.set(key, true);
+    });
+  };
+
+  /* ----- chess ----- */
+  var GLYPH = { k: "\u265A", q: "\u265B", r: "\u265C", b: "\u265D", n: "\u265E", p: "\u265F" };
+  var NAMES = { k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" };
+  var FILES = "abcdefgh";
+
+  function parseFen(fen) {
+    var rows = fen.split(" ")[0].split("/");
+    return rows.map(function (row) {
+      var out = [];
+      for (var i = 0; i < row.length; i++) {
+        var ch = row.charAt(i);
+        if (/\d/.test(ch)) { for (var k = 0; k < parseInt(ch, 10); k++) out.push(null); }
+        else out.push(ch);
+      }
+      return out;
+    });
+  }
+
+  RENDER.chess = function (d, body, n) {
+    var pz = PUZZLES[d.puzzle];
+    var startFen = pz.fen;
+    var side = startFen.split(" ")[1]; // side to move = the player
+    var fullmove = parseInt(startFen.split(" ")[5], 10);
+    var solvedKey = "chess" + n;
+
+    var cur, selected, lastMove, busy, solved, tries, played, hintIdx;
+
+    body.innerHTML =
+      '<div class="chess">' +
+      '<p class="intro"></p>' +
+      '<p class="turn" id="turn"></p>' +
+      '<div class="board-wrap"><div class="board" id="board" role="group" aria-label="Chess board"></div></div>' +
+      '<p class="moves" id="moves"></p>' +
+      '<p class="msg" id="msg" aria-live="polite"></p>' +
+      '<div class="tools"><button type="button" class="btn alt" id="hintBtn">Hint</button><button type="button" class="btn alt" id="resetBtn">Reset</button><button type="button" class="btn alt" id="solBtn">Show solution</button></div>' +
+      '<p class="reveal" id="reveal"></p>' +
+      '<div class="win" id="win"><h3>Checkmate! 🏆</h3><p></p><p></p></div>' +
+      "</div>";
+    body.querySelector(".intro").textContent = d.intro;
+    var boardEl = body.querySelector("#board");
+    var turnEl = body.querySelector("#turn");
+    var movesEl = body.querySelector("#moves");
+    var msgEl = body.querySelector("#msg");
+    var revealEl = body.querySelector("#reveal");
+    var winEl = body.querySelector("#win");
+    var winPs = winEl.querySelectorAll("p");
+    winPs[0].textContent = pz.winText1;
+    winPs[1].textContent = pz.winText2;
+    turnEl.textContent = (side === "w" ? "White" : "Black") + " to move. Mate in " + pz.mateIn + ".";
+
+    function say(t, bad) { msgEl.textContent = t || ""; msgEl.className = "msg" + (bad ? " bad" : ""); }
+
+    function pieceIsMine(ch) {
+      if (!ch) return false;
+      var white = ch === ch.toUpperCase();
+      return side === "w" ? white : !white;
+    }
+
+    function movesText() {
+      var s = "";
+      var num = fullmove;
+      var whiteFirst = side === "w";
+      played.forEach(function (san, i) {
+        var mine = i % 2 === 0;
+        var isWhiteMove = whiteFirst ? mine : !mine;
+        if (isWhiteMove) s += num + ". " + san + " ";
+        else {
+          if (i === 0) s += num + "… ";
+          s += san + " ";
+          num++;
+        }
+      });
+      return s.trim();
+    }
+
+    function draw() {
+      var board = parseFen(cur);
+      boardEl.innerHTML = "";
+      var rows = [0, 1, 2, 3, 4, 5, 6, 7];
+      var cols = [0, 1, 2, 3, 4, 5, 6, 7];
+      if (side === "b") { rows.reverse(); cols.reverse(); }
+      rows.forEach(function (r, ri) {
+        cols.forEach(function (c, ci) {
+          var sq = FILES.charAt(c) + (8 - r);
+          var piece = board[r][c];
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "sq" + ((r + c) % 2 === 1 ? " dk" : "");
+          if (selected === sq) b.className += " sel";
+          if (lastMove && (lastMove[0] === sq || lastMove[1] === sq)) b.className += " last";
+          b.setAttribute("data-sq", sq);
+          var label = sq;
+          if (piece) label += ", " + (piece === piece.toUpperCase() ? "white " : "black ") + NAMES[piece.toLowerCase()];
+          b.setAttribute("aria-label", label);
+          var html = "";
+          if (ci === 0) html += '<i class="co rk">' + (8 - r) + "</i>";
+          if (ri === 7) html += '<i class="co fl">' + FILES.charAt(c) + "</i>";
+          if (piece) {
+            var white = piece === piece.toUpperCase();
+            html += '<span class="pc ' + (white ? "w" : "b") + '">' + GLYPH[piece.toLowerCase()] + "\uFE0E</span>";
+          }
+          b.innerHTML = html;
+          b.addEventListener("click", function () { onSquare(sq, piece); });
+          boardEl.appendChild(b);
+        });
+      });
+      movesEl.textContent = movesText();
+    }
+
+    function onSquare(sq, piece) {
+      if (busy || solved) return;
+      if (!selected) {
+        if (pieceIsMine(piece)) { selected = sq; say(""); draw(); }
+        return;
+      }
+      if (sq === selected) { selected = null; draw(); return; }
+      if (pieceIsMine(piece)) { selected = sq; draw(); return; }
+      var uci = selected + sq;
+      var node = pz.nodes[cur];
+      var entry = node && node[uci];
+      if (!entry) {
+        tries++;
+        selected = null;
+        say(pz.wrongMsg || "Not the move. Try again, or tap Hint.", true);
+        boardEl.classList.remove("shake");
+        void boardEl.offsetWidth;
+        boardEl.classList.add("shake");
+        draw();
+        return;
+      }
+      cur = entry.after;
+      lastMove = [uci.slice(0, 2), uci.slice(2, 4)];
+      selected = null;
+      played.push(entry.san);
+      say("");
+      if (entry.mate) { win(); draw(); return; }
+      busy = true;
+      say("Black replies…");
+      draw();
+      setTimeout(function () {
+        var r = entry.reply;
+        cur = r.after;
+        lastMove = [r.uci.slice(0, 2), r.uci.slice(2, 4)];
+        played.push(r.san);
+        busy = false;
+        say("Your move.");
+        draw();
+      }, 700);
+    }
+
+    function win() {
+      solved = true;
+      store.set(solvedKey, true);
+      winEl.classList.add("show");
+      say("");
+    }
+
+    function reset() {
+      cur = startFen;
+      selected = null; lastMove = null; busy = false; solved = false; tries = 0; played = []; hintIdx = 0;
+      winEl.classList.remove("show");
+      revealEl.classList.remove("show");
+      say("");
+      draw();
+    }
+
+    body.querySelector("#hintBtn").addEventListener("click", function () {
+      if (solved) return;
+      say(pz.hints[Math.min(hintIdx, pz.hints.length - 1)]);
+      hintIdx++;
+    });
+    body.querySelector("#resetBtn").addEventListener("click", reset);
+    body.querySelector("#solBtn").addEventListener("click", function () {
+      revealEl.textContent = "Solution: " + pz.solution;
+      revealEl.classList.add("show");
+    });
+
+    reset();
+    if (store.get(solvedKey, false)) {
+      cur = pz.finalFen;
+      played = pz.line.slice();
+      lastMove = null;
+      solved = true;
+      winEl.classList.add("show");
+      draw();
+    }
+  };
+
+  /* ----- wordle ----- */
+  RENDER.wordle = function (d, body, n) {
+    var rounds = d.rounds;
+    var key = "wordle" + n;
+    var saved = store.get(key, { round: 0, done: false });
+    var round = saved.done ? rounds.length - 1 : Math.min(saved.round || 0, rounds.length - 1);
+    var guesses = [], scores = [], cur = "", over = false;
+    body.innerHTML = '<div class="wordle"><p class="intro"></p><p class="turn" id="wround"></p><p class="clue" id="wclue"></p><div class="wgrid" id="wgrid"></div><p class="msg" id="wmsg" aria-live="polite"></p><div class="wkeys" id="wkeys"></div><div class="tools"><button type="button" class="btn" id="wnext" hidden>Next word</button><button type="button" class="btn alt" id="wagain" hidden>Try this word again</button></div><div class="win" id="wwin"><h3></h3><p></p></div></div>';
+    body.querySelector(".intro").textContent = d.intro;
+    var gridEl = body.querySelector("#wgrid");
+    var keysEl = body.querySelector("#wkeys");
+    var msgEl = body.querySelector("#wmsg");
+    var roundEl = body.querySelector("#wround");
+    var clueEl = body.querySelector("#wclue");
+    var nextBtn = body.querySelector("#wnext");
+    var againBtn = body.querySelector("#wagain");
+    var winEl = body.querySelector("#wwin");
+    winEl.querySelector("h3").textContent = d.winTitle;
+    winEl.querySelector("p").textContent = d.winText;
+
+    function say(t, bad) { msgEl.textContent = t || ""; msgEl.className = "msg" + (bad ? " bad" : ""); }
+
+    function score(guess, word) {
+      var res = ["x", "x", "x", "x", "x"], rem = {}, i;
+      for (i = 0; i < 5; i++) {
+        if (guess.charAt(i) === word.charAt(i)) res[i] = "g";
+        else rem[word.charAt(i)] = (rem[word.charAt(i)] || 0) + 1;
+      }
+      for (i = 0; i < 5; i++) {
+        if (res[i] !== "g" && rem[guess.charAt(i)] > 0) { res[i] = "y"; rem[guess.charAt(i)]--; }
+      }
+      return res;
+    }
+
+    function drawGrid() {
+      gridEl.innerHTML = "";
+      for (var r = 0; r < 6; r++) {
+        var row = document.createElement("div");
+        row.className = "wrow";
+        for (var c = 0; c < 5; c++) {
+          var t = document.createElement("div");
+          var ch = "", cls = "wt";
+          if (r < guesses.length) { ch = guesses[r].charAt(c); cls += " " + scores[r][c]; }
+          else if (r === guesses.length && c < cur.length) { ch = cur.charAt(c); cls += " f"; }
+          t.className = cls;
+          t.textContent = ch;
+          row.appendChild(t);
+        }
+        gridEl.appendChild(row);
+      }
+    }
+
+    function drawKeys() {
+      var best = {};
+      var rank = { x: 1, y: 2, g: 3 };
+      guesses.forEach(function (g, i) {
+        for (var c = 0; c < 5; c++) {
+          var L = g.charAt(c), s = scores[i][c];
+          if (!best[L] || rank[s] > rank[best[L]]) best[L] = s;
+        }
+      });
+      keysEl.innerHTML = "";
+      ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"].forEach(function (rowStr, ri) {
+        var row = document.createElement("div");
+        row.className = "wkrow";
+        var keys = rowStr.split("");
+        if (ri === 2) keys = ["ENTER"].concat(keys, ["BACK"]);
+        keys.forEach(function (k) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "wk" + (k.length > 1 ? " wide" : "") + (best[k] ? " " + best[k] : "");
+          b.textContent = k === "ENTER" ? "Enter" : (k === "BACK" ? "⌫" : k);
+          b.setAttribute("aria-label", k === "ENTER" ? "Enter" : (k === "BACK" ? "Backspace" : k));
+          b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+          b.addEventListener("click", function () { press(k); });
+          row.appendChild(b);
+        });
+        keysEl.appendChild(row);
+      });
+    }
+
+    function press(k) {
+      if (over) return;
+      if (k === "BACK") { cur = cur.slice(0, -1); say(""); drawGrid(); return; }
+      if (k === "ENTER") { submit(); return; }
+      if (cur.length < 5) { cur += k; say(""); drawGrid(); }
+    }
+
+    function submit() {
+      if (cur.length < 5) { say("Five letters, please.", true); return; }
+      var word = rounds[round].word;
+      guesses.push(cur);
+      scores.push(score(cur, word));
+      var solved = cur === word;
+      cur = "";
+      drawGrid();
+      drawKeys();
+      if (solved) {
+        over = true;
+        if (round < rounds.length - 1) {
+          say("Got it in " + guesses.length + "! 🎉");
+          store.set(key, { round: round + 1, done: false });
+          nextBtn.hidden = false;
+        } else {
+          say("");
+          store.set(key, { round: round, done: true });
+          winEl.classList.add("show");
+        }
+      } else if (guesses.length >= 6) {
+        over = true;
+        say("So close! The word was " + word + ".", true);
+        againBtn.hidden = false;
+      }
+    }
+
+    function start() {
+      guesses = []; scores = []; cur = ""; over = false;
+      nextBtn.hidden = true; againBtn.hidden = true;
+      roundEl.textContent = "Word " + (round + 1) + " of " + rounds.length;
+      clueEl.textContent = rounds[round].clue;
+      say("");
+      drawGrid();
+      drawKeys();
+    }
+
+    nextBtn.addEventListener("click", function () { round++; start(); });
+    againBtn.addEventListener("click", function () { start(); });
+
+    if (RENDER._wk) document.removeEventListener("keydown", RENDER._wk);
+    RENDER._wk = function (e) {
+      if (!document.getElementById("wgrid") || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target && e.target.tagName === "BUTTON") return;
+      if (e.key === "Enter") { e.preventDefault(); press("ENTER"); }
+      else if (e.key === "Backspace") { press("BACK"); }
+      else if (/^[a-zA-Z]$/.test(e.key)) { press(e.key.toUpperCase()); }
+    };
+    document.addEventListener("keydown", RENDER._wk);
+
+    if (saved.done) {
+      roundEl.textContent = "You finished all " + rounds.length + " words!";
+      clueEl.textContent = "";
+      gridEl.hidden = true;
+      keysEl.hidden = true;
+      winEl.classList.add("show");
+    } else {
+      start();
+    }
+  };
+
+  /* ----- quiz ----- */
+  RENDER.quiz = function (d, body, n) {
+    var key = "quiz" + n;
+    var qs = d.questions;
+    var i = 0, score = 0, firstTry = true, wrongCount = 0;
+    body.innerHTML = '<div class="quiz"><p class="intro"></p><div id="qbox"></div></div>';
+    body.querySelector(".intro").textContent = d.intro;
+    var box = body.querySelector("#qbox");
+
+    function result(s) {
+      var text = "";
+      for (var t = 0; t < d.tiers.length; t++) { if (s >= d.tiers[t].min) { text = d.tiers[t].text; break; } }
+      box.innerHTML = '<div class="win show"><h3></h3><p></p></div>';
+      box.querySelector("h3").textContent = s + " out of " + qs.length + " on the first try";
+      box.querySelector("p").textContent = text;
+      store.set(key, { done: true, score: s });
+    }
+
+    function show() {
+      if (i >= qs.length) { result(score); return; }
+      var q = qs[i];
+      firstTry = true;
+      box.innerHTML = '<p class="turn"></p><h3 class="qtext"></h3><div class="opts"></div><p class="msg" aria-live="polite"></p><div class="tools"><button type="button" class="btn" hidden></button></div>';
+      box.querySelector(".turn").textContent = "Question " + (i + 1) + " of " + qs.length;
+      box.querySelector(".qtext").textContent = q.q;
+      if (q.img) {
+        var im = document.createElement("img");
+        im.className = "qimg";
+        im.alt = q.alt || "";
+        im.src = q.img;
+        box.querySelector(".qtext").insertAdjacentElement("afterend", im);
+      }
+      var optsEl = box.querySelector(".opts");
+      var msg = box.querySelector(".msg");
+      var nextBtn = box.querySelector(".btn");
+      nextBtn.textContent = i === qs.length - 1 ? "See my score" : "Next question";
+      nextBtn.addEventListener("click", function () { i++; show(); });
+      var buttons = [];
+      q.opts.forEach(function (text, idx) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.textContent = text;
+        b.addEventListener("click", function () {
+          if (nextBtn.hidden === false) return;
+          if (idx === q.a) {
+            b.classList.add("right");
+            if (firstTry) score++;
+            msg.className = "msg";
+            msg.textContent = q.note;
+            nextBtn.hidden = false;
+            buttons.forEach(function (x) { x.disabled = true; });
+          } else {
+            b.classList.add("wrong");
+            b.disabled = true;
+            firstTry = false;
+            msg.className = "msg bad";
+            msg.textContent = d.wrong[wrongCount % d.wrong.length];
+            wrongCount++;
+          }
+        });
+        buttons.push(b);
+        optsEl.appendChild(b);
+      });
+    }
+
+    var saved = store.get(key, null);
+    if (saved && saved.done) result(saved.score);
+    else show();
+  };
+
+  /* ----- song ----- */
+  RENDER.song = function (d, body) {
+    body.innerHTML = '<div class="song"><div class="disc" aria-hidden="true">🎶</div><h3 class="stitle"></h3><p class="sartist"></p><p class="sintro"></p><a class="btn" target="_blank" rel="noopener noreferrer">Listen now</a><p class="hint"></p><p class="smean"></p>' +
+      '<div class="lesson"><p class="lh">Your Spanish lesson</p><p class="es" id="es1"></p><p class="en" id="en1"></p></div>' +
+      '<div class="lesson"><p class="es" id="es2"></p><p class="en" id="en2"></p><button type="button" class="btn alt" id="isit"></button><p class="kid" id="kid" hidden></p></div></div>';
+    body.querySelector(".stitle").textContent = d.song;
+    body.querySelector(".sartist").textContent = d.artist;
+    body.querySelector(".sintro").textContent = d.intro;
+    body.querySelector(".smean").textContent = d.meaning;
+    body.querySelector("a.btn").href = d.url;
+    body.querySelector(".hint").textContent = "Or search for “" + d.song + ", " + d.artist + "” wherever you listen.";
+    body.querySelector("#es1").textContent = d.lesson.es;
+    body.querySelector("#en1").textContent = d.lesson.en;
+    body.querySelector("#es2").textContent = d.joke.es;
+    body.querySelector("#en2").textContent = d.joke.en;
+    var ask = body.querySelector("#isit");
+    var kid = body.querySelector("#kid");
+    ask.textContent = d.joke.ask;
+    kid.textContent = d.joke.reveal;
+    ask.addEventListener("click", function () { kid.hidden = false; ask.hidden = true; });
+  };
+
+  /* ----- memory match ----- */
+  RENDER.memory = function (d, body, n) {
+    var key = "memory" + n;
+    var cards = d.cards;
+    var total = cards.length;
+    var deck, first, second, locked, moves, found, timer = null;
+
+    body.innerHTML = '<div class="memory"><p class="intro"></p><div class="mstat"><span id="mmoves"></span><span id="mpairs"></span></div><div class="mgrid" id="mgrid"></div><p class="mmsg" id="mmsg" aria-live="polite"></p><div class="win" id="mwin"><h3></h3><p></p><p></p></div><div class="scrap" id="mscrap" hidden></div><div class="tools"><button type="button" class="btn alt" id="mreset">Shuffle and restart</button></div></div>';
+    body.querySelector(".intro").textContent = d.intro;
+    var gridEl = body.querySelector("#mgrid");
+    var movesEl = body.querySelector("#mmoves");
+    var pairsEl = body.querySelector("#mpairs");
+    var msgEl = body.querySelector("#mmsg");
+    var winEl = body.querySelector("#mwin");
+    var scrapEl = body.querySelector("#mscrap");
+
+    function stats() {
+      movesEl.textContent = "Moves: " + moves;
+      pairsEl.textContent = "Pairs: " + found + " of " + total;
+    }
+
+    function shuffle(a) {
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+
+    function label(c) {
+      var idx = c.getAttribute("data-i");
+      if (c.classList.contains("up")) return "Card " + (parseInt(idx, 10) + 1) + ": " + cards[c.getAttribute("data-c")].alt;
+      return "Card " + (parseInt(idx, 10) + 1) + ", face down";
+    }
+
+    function flip(c, up) {
+      if (up) c.classList.add("up"); else c.classList.remove("up");
+      c.setAttribute("aria-label", label(c));
+    }
+
+    function buildScrap() {
+      scrapEl.innerHTML = "";
+      cards.forEach(function (c) {
+        var fig = document.createElement("figure");
+        var im = document.createElement("img");
+        im.src = c.img; im.alt = c.alt;
+        im.style.setProperty("--pos", c.pos);
+        var cap = document.createElement("figcaption");
+        cap.textContent = c.cap;
+        var sp = document.createElement("span");
+        sp.textContent = c.note;
+        cap.appendChild(sp);
+        fig.appendChild(im); fig.appendChild(cap);
+        scrapEl.appendChild(fig);
+      });
+    }
+
+    function showWin() {
+      var text = "";
+      for (var t = 0; t < d.tiers.length; t++) { if (moves <= d.tiers[t].max) { text = d.tiers[t].text; break; } }
+      winEl.querySelector("h3").textContent = "All " + total + " pairs in " + moves + " moves! 🏆";
+      var ps = winEl.querySelectorAll("p");
+      ps[0].textContent = text;
+      ps[1].textContent = d.winEnd;
+      winEl.classList.add("show");
+      buildScrap();
+      scrapEl.hidden = false;
+      msgEl.textContent = "";
+    }
+
+    function onCard(c) {
+      if (locked || c.classList.contains("up")) return;
+      flip(c, true);
+      if (!first) { first = c; return; }
+      second = c;
+      moves++;
+      if (first.getAttribute("data-c") === second.getAttribute("data-c")) {
+        var info = cards[first.getAttribute("data-c")];
+        first.classList.add("done"); second.classList.add("done");
+        first.disabled = true; second.disabled = true;
+        found++;
+        msgEl.textContent = "Match! " + info.cap + ". " + info.note;
+        first = null; second = null;
+        stats();
+        if (found === total) {
+          store.set(key, { done: true, moves: moves });
+          showWin();
+        }
+      } else {
+        locked = true;
+        msgEl.textContent = "Not a match. Try again!";
+        stats();
+        var a = first, b = second;
+        first = null; second = null;
+        timer = setTimeout(function () {
+          flip(a, false); flip(b, false);
+          locked = false;
+        }, 900);
+      }
+    }
+
+    function start() {
+      clearTimeout(timer);
+      var order = [];
+      for (var i = 0; i < total; i++) { order.push(i); order.push(i); }
+      deck = shuffle(order);
+      first = null; second = null; locked = false; moves = 0; found = 0;
+      winEl.classList.remove("show");
+      scrapEl.hidden = true;
+      msgEl.textContent = "";
+      gridEl.hidden = false;
+      gridEl.innerHTML = "";
+      deck.forEach(function (ci, i) {
+        var c = document.createElement("button");
+        c.type = "button";
+        c.className = "mcard";
+        c.setAttribute("data-i", i);
+        c.setAttribute("data-c", ci);
+        c.innerHTML = '<span class="mi"><span class="mf mback" aria-hidden="true">🎄</span><span class="mf mfront"><img alt=""></span></span>';
+        var im = c.querySelector("img");
+        im.src = cards[ci].img;
+        im.style.setProperty("--pos", cards[ci].pos);
+        c.setAttribute("aria-label", label(c));
+        c.addEventListener("click", function () { onCard(c); });
+        gridEl.appendChild(c);
+      });
+      stats();
+    }
+
+    body.querySelector("#mreset").addEventListener("click", start);
+
+    var saved = store.get(key, null);
+    if (saved && saved.done) {
+      moves = saved.moves; found = total;
+      gridEl.hidden = true;
+      stats();
+      showWin();
+    } else {
+      start();
+    }
+  };
+
+  /* ----- would you rather ----- */
+  RENDER.wyr = function (d, body, n) {
+    var key = "wyr" + n;
+    var qs = d.questions;
+    var i = 0, picks = [];
+    body.innerHTML = '<div class="wyr"><p class="intro"></p><div id="wbox"></div></div>';
+    body.querySelector(".intro").textContent = d.intro;
+    var box = body.querySelector("#wbox");
+
+    function summary(items) {
+      box.innerHTML = '<div class="win show"><h3></h3><p></p><ul class="wlist"></ul></div><div class="tools"><button type="button" class="btn alt">Play again</button></div>';
+      box.querySelector("h3").textContent = "That’s all " + qs.length + "! 🎉";
+      box.querySelector(".win p").textContent = d.end;
+      var ul = box.querySelector(".wlist");
+      items.forEach(function (it) {
+        var li = document.createElement("li");
+        var b = document.createElement("b");
+        b.textContent = it.s;
+        li.appendChild(b);
+        li.appendChild(document.createTextNode(it.a));
+        ul.appendChild(li);
+      });
+      box.querySelector(".tools .btn").addEventListener("click", function () { i = 0; picks = []; show(); });
+    }
+
+    function show() {
+      if (i >= qs.length) {
+        store.set(key, { done: true, items: picks });
+        summary(picks);
+        return;
+      }
+      var q = qs[i];
+      box.innerHTML = '<p class="turn"></p><h3 class="qtext"></h3><div class="opts"></div><p class="msg" aria-live="polite"></p><div class="tools"><button type="button" class="btn" hidden></button></div>';
+      box.querySelector(".turn").textContent = "Question " + (i + 1) + " of " + qs.length;
+      box.querySelector(".qtext").textContent = q.q;
+      var optsEl = box.querySelector(".opts");
+      var msg = box.querySelector(".msg");
+      var nextBtn = box.querySelector(".btn");
+      nextBtn.textContent = i === qs.length - 1 ? "See my answers" : "Next question";
+      nextBtn.addEventListener("click", function () { i++; show(); });
+      var buttons = [];
+      q.opts.forEach(function (o) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.textContent = o.t;
+        b.addEventListener("click", function () {
+          if (!nextBtn.hidden) return;
+          b.classList.add("right");
+          buttons.forEach(function (x) { x.disabled = true; });
+          picks[i] = { s: q.short, a: o.t };
+          msg.className = "msg";
+          msg.textContent = o.r;
+          nextBtn.hidden = false;
+        });
+        buttons.push(b);
+        optsEl.appendChild(b);
+      });
+    }
+
+    var saved = store.get(key, null);
+    if (saved && saved.done && saved.items && saved.items.length === qs.length) { picks = saved.items; summary(picks); }
+    else show();
+  };
+
+  /* ----- simple song ----- */
+  RENDER.songsimple = function (d, body) {
+    body.innerHTML = '<div class="song"><div class="disc" aria-hidden="true">🎶</div><h3 class="stitle"></h3><p class="sartist"></p><p class="sintro"></p><a class="btn" target="_blank" rel="noopener noreferrer">Listen now</a><p class="hint"></p>' +
+      '<div class="lesson"><p class="lh" id="wh"></p><p class="body" id="wb"></p></div><div class="lesson"><p class="lh" id="rh"></p><p class="body" id="rb"></p></div></div>';
+    body.querySelector(".stitle").textContent = d.song;
+    body.querySelector(".sartist").textContent = d.artist;
+    body.querySelector(".sintro").textContent = d.intro;
+    body.querySelector("a.btn").href = d.url;
+    body.querySelector(".hint").textContent = "Or search for “" + d.song + ", " + d.artist + "” wherever you listen.";
+    body.querySelector("#wh").textContent = d.whyHead;
+    body.querySelector("#wb").textContent = d.why;
+    body.querySelector("#rh").textContent = d.rulesHead;
+    body.querySelector("#rb").textContent = d.rules;
+  };
+
+  /* ---------- boot ---------- */
+  buildGrid();
+  window.addEventListener("hashchange", refresh);
+  setInterval(refresh, 30000);
+})();
+</script>
+</body>
+</html>

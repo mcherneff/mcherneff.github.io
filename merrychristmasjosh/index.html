@@ -525,6 +525,11 @@ footer { text-align: center; padding: 8px 18px 36px; color: var(--muted); font-s
     ],
     winEnd: "Six memories down. Here’s to making a lot more. 💘"
   };
+  DAYS[13] = {
+    type: "voice", icon: "🎙️", title: "A Message From Macy",
+    intro: "Today I have something for your ears. Press play. Headphones recommended. 🎧",
+    src: "/merrychristmasjosh/media/day13.m4a"
+  };
   DAYS[14] = {
     type: "chess", icon: "♟️", title: "Checkmate Challenge", puzzle: "lasker",
     intro: "Hard mode. White just sacrificed the queen and now has a king hunt to finish. White to move, mate in 5, and every White move is a check. Tap a piece, then tap where it goes."
@@ -620,9 +625,9 @@ footer { text-align: center; padding: 8px 18px 36px; color: var(--muted); font-s
     stanzas: [
       ["Today you come to Truckee, which means the countdown has officially hit zero. Again. 🎉"],
       ["Here is your very official to-do list for the trip:"],
-      ["⛄ Build the snowman. (Remember Day 5? I wasn’t kidding.)"],
-      ["🤗 Hugs. Many. Minimum one minute each, per the coupon."],
-      ["☕ Cozy mornings, snowy walks, and doing absolutely nothing together."],
+      ["⛄ Build a snowman. (Remember Day 5? I wasn’t kidding.)"],
+      ["⛸️ Go ice skating. (Please catch me when I fall.)"],
+      ["💛 Hang out with Maggie."],
       ["I’m so happy you’re here, and I can’t wait to show you my hometown at Christmastime."]
     ],
     sign: "Love, Macy ❤️",
@@ -1660,6 +1665,13 @@ footer { text-align: center; padding: 8px 18px 36px; color: var(--muted); font-s
       winEl.classList.add("show");
       draw();
     } else start();
+  };
+
+  /* ----- voice memo ----- */
+  RENDER.voice = function (d, body) {
+    body.innerHTML = '<div class="connect"><p class="intro"></p><audio controls preload="metadata" style="width:100%;margin-top:8px"></audio><p class="mmsg">If it doesn’t play, tap the play button again.</p></div>';
+    body.querySelector(".intro").textContent = d.intro;
+    body.querySelector("audio").src = d.src;
   };
 
   /* ---------- boot ---------- */

@@ -615,15 +615,15 @@ footer { text-align: center; padding: 8px 18px 36px; color: var(--muted); font-s
   };
 
   DAYS[21] = {
-    type: "note", icon: "🥺", title: "Miss You Already",
-    greeting: "I miss you already 🥺",
+    type: "note", icon: "⛄", title: "Truckee Day",
+    greeting: "Welcome to Truckee! ⛄❄️",
     stanzas: [
-      ["We’re apart again, and I miss you already. Here’s my very official list of what I miss:"],
-      ["🤗 Your hugs. (The coupon said one minute minimum. I’m greedy.)"],
-      ["😂 Your laugh, and being the reason for it."],
-      ["🛋️ Being next to you, whether we’re doing something or absolutely nothing."],
-      ["📱 Having you right here instead of on a screen."],
-      ["The good news: the countdown to the next time I see you has already started. Until then, consider this a very long hug sent through your screen. 🫂"]
+      ["Today you come to Truckee, which means the countdown has officially hit zero. Again. 🎉"],
+      ["Here is your very official to-do list for the trip:"],
+      ["⛄ Build the snowman. (Remember Day 5? I wasn’t kidding.)"],
+      ["🤗 Hugs. Many. Minimum one minute each, per the coupon."],
+      ["☕ Cozy mornings, snowy walks, and doing absolutely nothing together."],
+      ["I’m so happy you’re here, and I can’t wait to show you my hometown at Christmastime."]
     ],
     sign: "Love, Macy ❤️",
     ps: "P.S. Three doors to go, and one of them is a hard one. 😉"
@@ -754,6 +754,7 @@ footer { text-align: center; padding: 8px 18px 36px; color: var(--muted); font-s
     if (diff > 1) ht = diff + " days until I see you 💘";
     else if (diff === 1) ht = "1 day until I see you! 💘";
     else if (diff <= 0 && diff >= -3) ht = "I’m here! Enjoy every minute. 💘";
+    else if (diff === -4) ht = "Truckee day! ⛄";
     else if (diff < -3) {
       var xd = Math.round((new Date(YEAR, MONTH, 25) - todayD) / 86400000);
       if (xd > 1) ht = xd + " days until Christmas 🎄";
@@ -781,7 +782,8 @@ footer { text-align: center; padding: 8px 18px 36px; color: var(--muted); font-s
     if (n === 17) return "I’m here! Day 1 of 4 together 💘";
     if (n === 18 || n === 19) return "Day " + (n - 16) + " of 4 together 💘";
     if (n === 20) return "Our last day together. Make it count. 💘";
-    if (n >= 21 && n <= 23) return (25 - n) + " days until Christmas 🎄";
+    if (n === 21) return "Truckee day! ⛄";
+    if (n >= 22 && n <= 23) return (25 - n) + " days until Christmas 🎄";
     if (n === 24) return "It’s Christmas Eve! 🎄";
     return "";
   }
